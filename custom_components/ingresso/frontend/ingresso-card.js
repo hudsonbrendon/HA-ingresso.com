@@ -181,7 +181,7 @@ class IngressoCard extends HTMLElement {
       this.attachShadow({ mode: "open" });
       this.shadowRoot.addEventListener("click", (ev) => this._onClick(ev));
       this.shadowRoot.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter" && ev.target.matches("input[data-act=wl-input]")) this._addFromInput(ev.target);
+        if (ev.key === "Enter" && ev.target.matches("input[data-act=wl-input]")) this._bg(this._addFromInput(ev.target));
       });
     }
     const stamp = st && st.last_updated;
@@ -189,10 +189,10 @@ class IngressoCard extends HTMLElement {
     const wlStamp = wl && wl.last_updated;
     if (stamp !== this._stamp) {
       this._stamp = stamp;
-      this._load();
+      this._bg(this._load());
     } else if (wlStamp !== this._wlStamp) {
       this._wlStamp = wlStamp;
-      if (this._tab === "lista") this._loadWatchlist();
+      if (this._tab === "lista") this._bg(this._loadWatchlist());
       else this._render();
     }
     this._wlStamp = wlStamp;
@@ -221,6 +221,15 @@ class IngressoCard extends HTMLElement {
       return_response: true,
     });
     return r.response;
+  }
+
+  // Ação disparada sem esperar: o erro aparece no card em vez de sumir.
+  _bg(promise) {
+    Promise.resolve(promise).catch((e) => {
+      this._error = e?.message || String(e);
+      this._loading = false;
+      this._render();
+    });
   }
 
   async _do(domain, service, data) {
@@ -300,7 +309,7 @@ class IngressoCard extends HTMLElement {
       this._date = v;
       this._format = null;
       this._panel = null;
-      this._load();
+      this._bg(this._load());
     } else if (act === "format") {
       this._format = this._format === v ? null : v;
       this._render();
@@ -309,25 +318,25 @@ class IngressoCard extends HTMLElement {
       this._render();
     } else if (act === "tab") {
       this._tab = v;
-      if (v === "lista") this._loadWatchlist();
+      if (v === "lista") this._bg(this._loadWatchlist());
       else this._render();
     } else if (act === "session") {
-      this._openPanel("session", v, m, () => this._call("get_session", { session_id: v }));
+      this._bg(this._openPanel("session", v, m, () => this._call("get_session", { session_id: v })));
     } else if (act === "compare") {
-      this._openPanel("compare", v, v, () => this._call("compare", { movie: v }));
+      this._bg(this._openPanel("compare", v, v, () => this._call("compare", { movie: v })));
     } else if (act === "close") {
       this._panel = null;
       this._render();
     } else if (act === "watch") {
       ev.preventDefault();
-      this._toggleWatch(v, el.dataset.t);
+      this._bg(this._toggleWatch(v, el.dataset.t));
     } else if (act === "wl-add") {
-      this._addFromInput(this.shadowRoot.querySelector("input[data-act=wl-input]"));
+      this._bg(this._addFromInput(this.shadowRoot.querySelector("input[data-act=wl-input]")));
     } else if (act === "wl-done") {
       const done = el.dataset.s !== "completed";
-      this._do("todo", "update_item", { entity_id: this._watchEntity.entity_id, item: v, status: done ? "completed" : "needs_action" }).then(() => this._loadWatchlist());
+      this._bg(this._do("todo", "update_item", { entity_id: this._watchEntity.entity_id, item: v, status: done ? "completed" : "needs_action" }).then(() => this._loadWatchlist()));
     } else if (act === "wl-del") {
-      this._do("todo", "remove_item", { entity_id: this._watchEntity.entity_id, item: v }).then(() => this._loadWatchlist());
+      this._bg(this._do("todo", "remove_item", { entity_id: this._watchEntity.entity_id, item: v }).then(() => this._loadWatchlist()));
     } else if (act === "refresh") {
       const st = this._hass.entities?.[this._config.entity];
       const btn = Object.values(this._hass.entities || {}).find(
@@ -335,9 +344,8 @@ class IngressoCard extends HTMLElement {
       );
       this._loading = true;
       this._render();
-      if (btn) this._hass.callService("button", "press", { entity_id: btn.entity_id });
-      else this._load();
-      setTimeout(() => this._loading && this._load(), 8000);
+      this._bg(btn ? this._hass.callService("button", "press", { entity_id: btn.entity_id }) : this._load());
+      setTimeout(() => this._loading && this._bg(this._load()), 8000);
     }
   }
 
@@ -387,7 +395,7 @@ class IngressoCard extends HTMLElement {
     const dayChips = `<div class="chips">${dates
       .map((d) => `<button class="chip ${d.date === s.date ? "on" : ""}" data-act="date" data-v="${esc(d.date)}">${esc(dayLabel(d.date))}</button>`)
       .join("")}</div>`;
-    const formats = [...new Set(s.movies.flatMap((m) => m.sessions.flatMap((x) => x.formats)))].sort();
+    const formats = [...new Set(s.movies.flatMap((m) => m.sessions.flatMap((x) => x.formats)))].sort((a, b) => a.localeCompare(b));
     const fmtChips = formats.length > 1
       ? `<div class="chips">${formats
           .map((f) => `<button class="chip small ${this._format === f ? "on" : ""}" data-act="format" data-v="${esc(f)}">${esc(f)}</button>`)
