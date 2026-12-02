@@ -129,6 +129,7 @@ def build_schedule(days: list[dict[str, Any]]) -> dict[str, Any]:
                                 if t.get("name") != "Normal"
                             ],
                             "price": s.get("price"),
+                            "sector": s.get("defaultSector"),
                             "url": s.get("siteURL"),
                             "enabled": s.get("enabled", True),
                             "block_message": _text(s.get("blockMessage")),
@@ -245,3 +246,91 @@ def theater_summary(t: dict[str, Any]) -> dict[str, Any]:
         "longitude": geo.get("lng"),
         "link": (t.get("siteURL") or "").split("&ing_")[0] or None,
     }
+
+
+SEAT_TYPES = {
+    "Regular": "R",
+    "Companion": "C",
+    "Obese": "O",
+    "Disability": "D",
+    "ReducedMobility": "M",
+}
+
+
+def seat_summary(
+    raw: dict[str, Any] | None, with_map: bool = False
+) -> dict[str, Any] | None:
+    """Mapa de assentos → livres/ocupados/% (e o mapa compacto, se pedido)."""
+    lines = (raw or {}).get("lines") or []
+    seats = [seat for line in lines for seat in line.get("seats") or []]
+    if not seats:
+        return None
+    free = [x for x in seats if x.get("status") == "Available"]
+    out: dict[str, Any] = {
+        "total": len(seats),
+        "free": len(free),
+        "occupied": len(seats) - len(free),
+        "pct": round(100 * (len(seats) - len(free)) / len(seats)),
+        "accessible_free": sum(
+            x.get("type") in ("Disability", "ReducedMobility") for x in free
+        ),
+    }
+    if with_map:
+        # Fileira pelo campo `line` de cada cadeira (o agrupamento da API nem sempre bate);
+        # cada cadeira = [coluna, rótulo, livre?, tipo]; o card desenha a grade pelas colunas.
+        rows: dict[int, list[list[Any]]] = {}
+        for x in seats:
+            rows.setdefault(x.get("line") or 0, []).append(
+                [
+                    x.get("column"),
+                    x.get("label"),
+                    x.get("status") == "Available",
+                    SEAT_TYPES.get(x.get("type"), "X"),
+                ]
+            )
+        out["map"] = [sorted(rows[k], key=lambda c: c[0] or 0) for k in sorted(rows)]
+        # A tela fica do lado do `stage`: depois da última fileira = embaixo.
+        stage = ((raw or {}).get("stage") or {}).get("upperLeft") or {}
+        out["screen"] = (
+            "bottom" if (stage.get("line") or -1) > max(rows, default=0) else "top"
+        )
+    return out
+
+
+def ticket_summary(raw: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Tipos de ingresso vendáveis (total já com taxa de serviço)."""
+    return [
+        {
+            "name": t.get("name"),
+            "total": round(t.get("total") or 0, 2),
+            "price": round(t.get("price") or 0, 2),
+            "service": round(t.get("service") or 0, 2),
+        }
+        for t in (raw or {}).get("default") or []
+        if (t.get("total") or 0) > 0
+    ]
+
+
+def half_price(tickets: list[dict[str, Any]]) -> float | None:
+    """Menor meia-entrada da lista."""
+    halves = [t["total"] for t in tickets if "meia" in (t["name"] or "").casefold()]
+    return min(halves) if halves else None
+
+
+def match_movie(query: str, movies: list[dict[str, Any]]) -> dict[str, Any] | None:
+    """Filme pelo ID, título exato (sem acento/caixa) ou trecho do título."""
+    target = _norm(query)
+    if not target:
+        return None
+    for m in movies:
+        if query == m.get("id") or _norm(m.get("title")) == target:
+            return m
+    return next((m for m in movies if target in _norm(m.get("title"))), None)
+
+
+def split_format(summary: str, formats: set[str]) -> tuple[str, str | None]:
+    """'Duna - Parte 3 (D-BOX)' → ('Duna - Parte 3', 'D-BOX'), se o formato existir."""
+    m = re.match(r"^(.*?)\s*\(([^()]+)\)\s*$", summary or "")
+    if m and m.group(2).strip().upper() in {f.upper() for f in formats}:
+        return m.group(1).strip(), m.group(2).strip().upper()
+    return (summary or "").strip(), None

@@ -43,6 +43,9 @@ Por cinema (dispositivo com o nome do cinema):
 | `sensor.<cinema>_proxima_sessao` | Horário da próxima sessão (timestamp) + filme, sala, formatos, preço, link e pôster |
 | `sensor.<cinema>_menor_preco` / `_maior_preco` | Faixa de preço das próximas sessões (R$) |
 | `sensor.<cinema>_filmes_em_pre_venda` | Filmes em pré-venda |
+| `sensor.<cinema>_ocupacao_da_proxima_sessao` / `_assentos_livres_na_proxima_sessao` | Lotação real da próxima sessão (% e cadeiras livres, inclusive acessíveis) |
+| `sensor.<cinema>_sessoes_lotando_hoje` | Sessões de hoje com 80% ou mais ocupado |
+| `sensor.<cinema>_menor_meia_entrada_hoje` | Meia-entrada mais barata de hoje (R$, com taxa) |
 | `sensor.<cinema>_dias_com_programacao` / `_salas` | Diagnóstico |
 | `binary_sensor.<cinema>_sessao_em_andamento` | Alguma sessão rolando agora |
 | `binary_sensor.<cinema>_tem_sessao_hoje` | Ainda há sessões hoje |
@@ -59,11 +62,23 @@ Por cidade (dispositivo **Ingresso.com &lt;cidade&gt;**, criado uma vez por cida
 | `sensor.ingresso_com_<cidade>_estreias_da_semana` | Estreias dos próximos 7 dias |
 | `sensor.ingresso_com_<cidade>_proxima_estreia` | Data da próxima estreia + filmes |
 | `calendar.ingresso_com_<cidade>_estreias` | Estreias como eventos de dia inteiro |
+| `todo.ingresso_com_<cidade>_lista_de_interesse` | Lista de interesse: filmes que você quer ver (até os ainda não anunciados). Escreva `Filme (D-BOX)` pra acompanhar só um formato. A descrição de cada item mostra estreia, pré-venda e onde/quando passa |
+
+Lotação e tipos de ingresso vêm da API de reservas da Ingresso.com (`api.ingresso.com/v1`, pública): para as sessões de hoje a cada atualização; para os outros dias, sob demanda.
+
+## Eventos
+
+- `ingresso_lista_de_interesse` — `tipo` (`pre_venda`, `estreia`, `sessoes`, `formato`), `filme`, `mensagem` pronta, `cinema`, `inicio`, `link`, `poster`. Cada aviso sai uma vez só (fica salvo entre reinícios).
+- `ingresso_programacao` — `cinema`, `entraram`, `sairam`: filmes que entraram ou saíram da programação.
 
 ## Ações
 
 - `ingresso.get_schedule` — filmes e sessões de um dia (`entity_id` de qualquer entidade do cinema, `date` opcional, `movie` opcional). Responde com o cinema, os dias disponíveis e cada filme com suas sessões.
 - `ingresso.get_movies` — filmes em cartaz na cidade e estreias (`days` à frente).
+- `ingresso.get_session` — uma sessão ao vivo: assentos livres/ocupados, mapa da sala e tipos de ingresso (inteira, meia, meias de parceiros, taxa).
+- `ingresso.compare` — um filme em todos os seus cinemas, com a sessão mais cedo e a mais barata.
+- `ingresso.watch` / `ingresso.unwatch` — põe ou tira um filme da lista de interesse (`format` opcional).
+- `ingresso.get_summary` — frase pronta da programação de hoje (de um cinema ou de todos), pra Alexa/notificação.
 
 ```yaml
 action: ingresso.get_schedule
@@ -79,17 +94,34 @@ response_variable: programacao
 A integração já registra o `custom:ingresso-card` (sem instalar nada no HACS):
 
 ```yaml
-# Programação do cinema: dias, filtro por formato, sessões clicáveis (abre a compra),
-# trailer, sinopse/elenco ao tocar no pôster, próxima sessão, mapa e telefone.
+# Programação do cinema: dias, filtro por formato, lotação em cada horário,
+# toque no horário = mapa de assentos + inteira/meia + Comprar; comparar cinemas;
+# acompanhar filme; trailer, sinopse/elenco ao tocar no pôster, mapa e telefone.
 type: custom:ingresso-card
 entity: sensor.cinemark_natal_filmes_em_cartaz
 
-# Estreias e filmes em cartaz na cidade (abas)
+# Estreias, em cartaz na cidade e Minha lista (abas); estrela nos pôsteres acompanha o filme
 type: custom:ingresso-card
 entity: sensor.ingresso_com_natal_em_breve
 ```
 
 O atributo `data` continua compatível com o [upcoming-media-card](https://github.com/custom-cards/upcoming-media-card).
+
+## Voz (Alexa)
+
+`ingresso.get_summary` devolve um texto pronto. Exemplo de script para uma rotina da Alexa (via ponte Matter):
+
+```yaml
+sequence:
+  - delay: 5
+  - action: ingresso.get_summary
+    response_variable: r
+  - action: notify.send_message
+    target:
+      entity_id: notify.echo_falar
+    data:
+      message: "{{ r.texto }}"
+```
 
 ## Exemplo de automação
 

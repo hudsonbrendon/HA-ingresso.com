@@ -73,6 +73,18 @@
       },
       "proxima_estreia": {
         "name": "Next premiere"
+      },
+      "ocupacao_proxima_sessao": {
+        "name": "Next showtime occupancy"
+      },
+      "assentos_livres_proxima_sessao": {
+        "name": "Free seats next showtime"
+      },
+      "sessoes_lotando_hoje": {
+        "name": "Showtimes filling up today"
+      },
+      "menor_meia_entrada": {
+        "name": "Lowest half-price ticket today"
       }
     },
     "binary_sensor": {
@@ -97,6 +109,11 @@
       },
       "estreias": {
         "name": "Premieres"
+      }
+    },
+    "todo": {
+      "lista_de_interesse": {
+        "name": "Watchlist"
       }
     }
   },
@@ -138,6 +155,76 @@
         "days": {
           "name": "Days",
           "description": "Premieres up to this many days ahead."
+        }
+      }
+    },
+    "compare": {
+      "name": "Compare theaters",
+      "description": "A movie's showtimes across all configured theaters, with the earliest and cheapest.",
+      "fields": {
+        "movie": {
+          "name": "Movie",
+          "description": "Title (or part of it) or ID."
+        },
+        "date": {
+          "name": "From",
+          "description": "First day. Default: today."
+        },
+        "days": {
+          "name": "Days",
+          "description": "How many days to look at."
+        }
+      }
+    },
+    "get_session": {
+      "name": "Showtime details",
+      "description": "Free/taken seats, room map and ticket types (full, half) live.",
+      "fields": {
+        "session_id": {
+          "name": "Showtime",
+          "description": "Showtime ID (from get_schedule)."
+        },
+        "seat_map": {
+          "name": "Seat map",
+          "description": "Include the seat-by-seat map."
+        }
+      }
+    },
+    "get_summary": {
+      "name": "Spoken summary",
+      "description": "Ready-made sentence with today's schedule (one theater or all) for voice or notifications.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "A theater entity. Empty = all."
+        },
+        "config_entry_id": {
+          "name": "Theater",
+          "description": "Theater entry."
+        }
+      }
+    },
+    "watch": {
+      "name": "Watch movie",
+      "description": "Adds the movie to the watchlist: notifies pre-sale, premiere and showtimes (optionally one format only).",
+      "fields": {
+        "movie": {
+          "name": "Movie",
+          "description": "Title (can be not yet announced) or ID."
+        },
+        "format": {
+          "name": "Format",
+          "description": "E.g. D-BOX, 3D, LEG, VIP."
+        }
+      }
+    },
+    "unwatch": {
+      "name": "Unwatch movie",
+      "description": "Removes the movie from the watchlist.",
+      "fields": {
+        "movie": {
+          "name": "Movie",
+          "description": "Title or ID."
         }
       }
     }

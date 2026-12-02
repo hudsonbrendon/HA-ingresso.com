@@ -1,0 +1,1063 @@
+{
+ "id": "5472648",
+ "created": "2026-12-02T18:31:57.419Z",
+ "lines": [
+  {
+   "line": 1,
+   "seats": [
+    {
+     "id": "707857",
+     "line": 2,
+     "column": 2,
+     "label": "M 1",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707858",
+     "line": 2,
+     "column": 3,
+     "label": "M 2",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707859",
+     "line": 2,
+     "column": 4,
+     "label": "M 3",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707860",
+     "line": 2,
+     "column": 5,
+     "label": "M 4",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707861",
+     "line": 2,
+     "column": 6,
+     "label": "M 5",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707862",
+     "line": 2,
+     "column": 7,
+     "label": "M 6",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707863",
+     "line": 2,
+     "column": 8,
+     "label": "M 7",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707864",
+     "line": 2,
+     "column": 9,
+     "label": "M 8",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707865",
+     "line": 2,
+     "column": 10,
+     "label": "M 9",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707866",
+     "line": 2,
+     "column": 11,
+     "label": "M 10",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707867",
+     "line": 2,
+     "column": 12,
+     "label": "M 11",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707868",
+     "line": 2,
+     "column": 13,
+     "label": "M 12",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707869",
+     "line": 2,
+     "column": 14,
+     "label": "M 13",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707870",
+     "line": 2,
+     "column": 15,
+     "label": "M 14",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707871",
+     "line": 2,
+     "column": 16,
+     "label": "M 15",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707872",
+     "line": 2,
+     "column": 17,
+     "label": "M 16",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707873",
+     "line": 2,
+     "column": 18,
+     "label": "M 17",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707874",
+     "line": 2,
+     "column": 19,
+     "label": "M 18",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707875",
+     "line": 2,
+     "column": 20,
+     "label": "M 19",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707876",
+     "line": 2,
+     "column": 21,
+     "label": "M 20",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707877",
+     "line": 2,
+     "column": 22,
+     "label": "M 21",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707878",
+     "line": 2,
+     "column": 23,
+     "label": "M 22",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707879",
+     "line": 2,
+     "column": 24,
+     "label": "M 23",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "708124",
+     "line": 2,
+     "column": 25,
+     "label": "M 24",
+     "type": "Companion",
+     "status": "Available",
+     "typeDescription": "Acompanhante",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "708126",
+     "line": 2,
+     "column": 26,
+     "label": "M 25",
+     "type": "Obese",
+     "status": "Available",
+     "typeDescription": "Obeso",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "708125",
+     "line": 2,
+     "column": 27,
+     "label": "M 26",
+     "type": "Obese",
+     "status": "Available",
+     "typeDescription": "Obeso",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    }
+   ]
+  },
+  {
+   "line": 2,
+   "seats": [
+    {
+     "id": "707882",
+     "line": 3,
+     "column": 2,
+     "label": "L 1",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707883",
+     "line": 3,
+     "column": 3,
+     "label": "L 2",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707884",
+     "line": 3,
+     "column": 4,
+     "label": "L 3",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707885",
+     "line": 3,
+     "column": 5,
+     "label": "L 4",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707886",
+     "line": 3,
+     "column": 6,
+     "label": "L 5",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707887",
+     "line": 3,
+     "column": 10,
+     "label": "L 6",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707888",
+     "line": 3,
+     "column": 11,
+     "label": "L 7",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707889",
+     "line": 3,
+     "column": 12,
+     "label": "L 8",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707890",
+     "line": 3,
+     "column": 13,
+     "label": "L 9",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707891",
+     "line": 3,
+     "column": 14,
+     "label": "L 10",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707892",
+     "line": 3,
+     "column": 15,
+     "label": "L 11",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707893",
+     "line": 3,
+     "column": 16,
+     "label": "L 12",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707894",
+     "line": 3,
+     "column": 17,
+     "label": "L 13",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707895",
+     "line": 3,
+     "column": 18,
+     "label": "L 14",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707896",
+     "line": 3,
+     "column": 19,
+     "label": "L 15",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707897",
+     "line": 3,
+     "column": 20,
+     "label": "L 16",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707898",
+     "line": 3,
+     "column": 21,
+     "label": "L 17",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707899",
+     "line": 3,
+     "column": 22,
+     "label": "L 18",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707900",
+     "line": 3,
+     "column": 23,
+     "label": "L 19",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707901",
+     "line": 3,
+     "column": 24,
+     "label": "L 20",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707902",
+     "line": 3,
+     "column": 25,
+     "label": "L 21",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    }
+   ]
+  },
+  {
+   "line": 3,
+   "seats": [
+    {
+     "id": "707905",
+     "line": 4,
+     "column": 2,
+     "label": "k 1",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707906",
+     "line": 4,
+     "column": 3,
+     "label": "k 2",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707907",
+     "line": 4,
+     "column": 4,
+     "label": "k 3",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707908",
+     "line": 4,
+     "column": 5,
+     "label": "k 4",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707909",
+     "line": 4,
+     "column": 6,
+     "label": "k 5",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707910",
+     "line": 4,
+     "column": 10,
+     "label": "k 6",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707911",
+     "line": 4,
+     "column": 11,
+     "label": "k 7",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707912",
+     "line": 4,
+     "column": 12,
+     "label": "k 8",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707913",
+     "line": 4,
+     "column": 13,
+     "label": "k 9",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707914",
+     "line": 4,
+     "column": 14,
+     "label": "k 10",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707915",
+     "line": 4,
+     "column": 15,
+     "label": "k 11",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707916",
+     "line": 4,
+     "column": 16,
+     "label": "k 12",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707917",
+     "line": 4,
+     "column": 17,
+     "label": "k 13",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707918",
+     "line": 4,
+     "column": 18,
+     "label": "k 14",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707919",
+     "line": 4,
+     "column": 19,
+     "label": "k 15",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707920",
+     "line": 4,
+     "column": 20,
+     "label": "k 16",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707921",
+     "line": 4,
+     "column": 21,
+     "label": "k 17",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707922",
+     "line": 4,
+     "column": 22,
+     "label": "k 18",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707923",
+     "line": 4,
+     "column": 23,
+     "label": "k 19",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707924",
+     "line": 4,
+     "column": 24,
+     "label": "k 20",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    },
+    {
+     "id": "707925",
+     "line": 4,
+     "column": 25,
+     "label": "k 21",
+     "type": "Regular",
+     "status": "Available",
+     "typeDescription": "Normal",
+     "areaNumber": 0,
+     "rowIndex": 0,
+     "columnIndex": 0
+    }
+   ]
+  }
+ ],
+ "labels": [
+  {
+   "label": "M",
+   "line": 2,
+   "column": 1
+  },
+  {
+   "label": "M",
+   "line": 2,
+   "column": 28
+  },
+  {
+   "label": "L",
+   "line": 3,
+   "column": 1
+  },
+  {
+   "label": "L",
+   "line": 3,
+   "column": 28
+  },
+  {
+   "label": "K",
+   "line": 4,
+   "column": 1
+  },
+  {
+   "label": "K",
+   "line": 4,
+   "column": 28
+  },
+  {
+   "label": "J",
+   "line": 5,
+   "column": 1
+  },
+  {
+   "label": "J",
+   "line": 5,
+   "column": 28
+  },
+  {
+   "label": "I",
+   "line": 6,
+   "column": 1
+  },
+  {
+   "label": "I",
+   "line": 6,
+   "column": 28
+  },
+  {
+   "label": "H",
+   "line": 7,
+   "column": 1
+  },
+  {
+   "label": "H",
+   "line": 7,
+   "column": 28
+  },
+  {
+   "label": "G",
+   "line": 8,
+   "column": 1
+  },
+  {
+   "label": "G",
+   "line": 8,
+   "column": 28
+  },
+  {
+   "label": "F",
+   "line": 9,
+   "column": 1
+  },
+  {
+   "label": "F",
+   "line": 9,
+   "column": 28
+  },
+  {
+   "label": "E",
+   "line": 10,
+   "column": 1
+  },
+  {
+   "label": "E",
+   "line": 10,
+   "column": 28
+  },
+  {
+   "label": "D",
+   "line": 11,
+   "column": 1
+  },
+  {
+   "label": "D",
+   "line": 11,
+   "column": 28
+  },
+  {
+   "label": "C",
+   "line": 13,
+   "column": 1
+  },
+  {
+   "label": "C",
+   "line": 13,
+   "column": 28
+  },
+  {
+   "label": "B",
+   "line": 14,
+   "column": 1
+  },
+  {
+   "label": "B",
+   "line": 14,
+   "column": 28
+  },
+  {
+   "label": "A",
+   "line": 15,
+   "column": 1
+  },
+  {
+   "label": "A",
+   "line": 15,
+   "column": 28
+  }
+ ],
+ "bounds": {
+  "lines": 18,
+  "columns": 29
+ },
+ "stage": {
+  "upperLeft": {
+   "line": 17,
+   "column": 1
+  },
+  "lowerRight": {
+   "line": 17,
+   "column": 28
+  }
+ },
+ "activeReservations": 0,
+ "boxOfficeSeatTypes": [
+  {
+   "id": 90,
+   "name": "CADEIRANTE",
+   "printedName": "",
+   "format": "Círculo",
+   "formatPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/formats/circle.svg",
+   "blockMessage": "",
+   "informationalMessage": "",
+   "useMessage": "",
+   "iconPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/icons/ac.svg",
+   "seatType": "Disability",
+   "seatTypeSeparationName": "Especial"
+  },
+  {
+   "id": 87,
+   "name": "NORMAL",
+   "printedName": "Regular",
+   "format": "Círculo",
+   "formatPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/formats/circle.svg",
+   "blockMessage": "",
+   "informationalMessage": "teste",
+   "useMessage": "",
+   "iconPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/icons/busy.svg",
+   "seatType": "Regular",
+   "seatTypeSeparationName": "Normal"
+  },
+  {
+   "id": 96,
+   "name": "MOBILIDADE REDUZIDA",
+   "printedName": "Mobilidade reduzida",
+   "format": "Quadrado",
+   "formatPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/formats/square.svg",
+   "blockMessage": "",
+   "informationalMessage": "",
+   "useMessage": "",
+   "iconPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/icons/mr.svg",
+   "seatType": "ReducedMobility",
+   "seatTypeSeparationName": "Especial"
+  },
+  {
+   "id": 129,
+   "name": "OBESO",
+   "printedName": "Obeso",
+   "format": "Círculo",
+   "formatPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/formats/circle.svg",
+   "blockMessage": "",
+   "informationalMessage": "",
+   "useMessage": "",
+   "iconPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/icons/obese.svg",
+   "seatType": "Obese",
+   "seatTypeSeparationName": "Especial"
+  },
+  {
+   "id": 92,
+   "name": "ACOMPANHANTE",
+   "printedName": "Acompanhante do Cadeirante",
+   "format": "Círculo",
+   "formatPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/formats/circle.svg",
+   "blockMessage": "Assento para acompanhante do Cadeirante.",
+   "informationalMessage": "Assento para acompanhante do Cadeirante.",
+   "useMessage": "Assento para acompanhante",
+   "iconPath": "https://ingresso-a.akamaihd.net/sitenovo-2017/checkout/seats/icons/wheelchair.svg",
+   "seatType": "Companion",
+   "seatTypeSeparationName": "Especial"
+  }
+ ],
+ "socialDistance": false,
+ "diagonalBlock": false,
+ "verticalBlock": false,
+ "hallBlock": false,
+ "horizontalBlockQuantity": 0,
+ "displayBlockedSeats": true,
+ "isArenaSocialDistance": false,
+ "theaterName": "Cinemark Natal",
+ "theaterBoxOfficeId": "3327",
+ "theaterLocationBoxOfficeId": "3329",
+ "totalSeats": 280,
+ "theaterLocationName": "Sala 3"
+}

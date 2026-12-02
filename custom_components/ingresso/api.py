@@ -7,7 +7,7 @@ from typing import Any
 
 import aiohttp
 
-from .const import API_URL
+from .const import API_URL, BOOKING_URL
 
 TIMEOUT = aiohttp.ClientTimeout(total=30)
 
@@ -28,10 +28,12 @@ class IngressoApiClient:
         self._session = session
         self._partnership = partnership
 
-    async def _get(self, path: str, params: dict[str, Any] | None = None) -> Any:
+    async def _get(
+        self, path: str, params: dict[str, Any] | None = None, base: str = API_URL
+    ) -> Any:
         try:
             async with self._session.get(
-                f"{API_URL}{path}",
+                f"{base}{path}",
                 params=params,
                 timeout=TIMEOUT,
                 headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
@@ -93,3 +95,15 @@ class IngressoApiClient:
             f"/events/coming-soon/partnership/{self._partnership}", {"cityId": city_id}
         )
         return (data or {}).get("items") or []
+
+    async def seats(self, session_id: str, sector: str) -> dict[str, Any]:
+        """Mapa de assentos da sessão (status de cada cadeira)."""
+        return await self._get(
+            f"/sessions/{session_id}/sections/{sector}/seats", base=BOOKING_URL
+        )
+
+    async def tickets(self, session_id: str, sector: str) -> dict[str, Any]:
+        """Tipos de ingresso (inteira, meia, meias de parceiros) com taxa."""
+        return await self._get(
+            f"/sessions/{session_id}/sections/{sector}/tickets", base=BOOKING_URL
+        )

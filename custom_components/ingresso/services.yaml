@@ -32,3 +32,56 @@ get_movies:
           min: 1
           max: 730
           unit_of_measurement: dias
+compare:
+  fields:
+    movie:
+      required: true
+      example: "Duna"
+      selector:
+        text:
+    date:
+      selector:
+        date:
+    days:
+      default: 7
+      selector:
+        number:
+          min: 1
+          max: 30
+get_session:
+  fields:
+    session_id:
+      required: true
+      selector:
+        text:
+    seat_map:
+      default: true
+      selector:
+        boolean:
+get_summary:
+  fields:
+    entity_id:
+      selector:
+        entity:
+          integration: ingresso
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: ingresso
+watch:
+  fields:
+    movie:
+      required: true
+      example: "Duna - Parte 3"
+      selector:
+        text:
+    format:
+      example: "D-BOX"
+      selector:
+        text:
+unwatch:
+  fields:
+    movie:
+      required: true
+      selector:
+        text:

@@ -15,7 +15,8 @@ from homeassistant.util import dt as dt_util
 
 from .const import COMING_SOON_DAYS, CONF_CITY_ID, DOMAIN
 from .coordinator import IngressoConfigEntry, IngressoCoordinator
-from .logic import day_label, session_out, theater_summary
+from .logic import day_label, match_movie, session_out, theater_summary
+from .watchlist import Watchlist
 
 TARGET = {
     vol.Optional("entity_id"): cv.entity_id,
@@ -117,6 +118,171 @@ async def _get_movies(call: ServiceCall) -> dict[str, Any]:
     }
 
 
+COMPARE_SCHEMA = vol.Schema(
+    {
+        vol.Required("movie"): cv.string,
+        vol.Optional("date"): cv.date,
+        vol.Optional("days", default=7): vol.All(int, vol.Range(1, 30)),
+    }
+)
+SESSION_SCHEMA = vol.Schema(
+    {
+        vol.Required("session_id"): cv.string,
+        vol.Optional("seat_map", default=True): bool,
+    }
+)
+WATCH_SCHEMA = vol.Schema(
+    {vol.Required("movie"): cv.string, vol.Optional("format"): cv.string}
+)
+UNWATCH_SCHEMA = vol.Schema({vol.Required("movie"): cv.string})
+SUMMARY_SCHEMA = vol.Schema(TARGET)
+
+
+def _loaded(hass: HomeAssistant) -> list[IngressoCoordinator]:
+    return [
+        e.runtime_data
+        for e in hass.config_entries.async_entries(DOMAIN)
+        if e.state is ConfigEntryState.LOADED and e.runtime_data.data
+    ]
+
+
+def _hm(dt: Any) -> str:
+    return f"{dt:%H}h" if dt.minute == 0 else f"{dt:%H}h{dt:%M}"
+
+
+def _money(v: float) -> str:
+    return f"R$ {v:.2f}".replace(".", ",")
+
+
+async def _compare(call: ServiceCall) -> dict[str, Any]:
+    wl: Watchlist = call.hass.data[DOMAIN]
+    movie = match_movie(call.data["movie"], wl.known_movies())
+    if movie is None:
+        raise ServiceValidationError(f"Filme não encontrado: {call.data['movie']}")
+    now = dt_util.now()
+    start = call.data.get("date") or now.date()
+    end = (start + timedelta(days=call.data["days"])).isoformat()
+    theaters, every = [], []
+    for c in _loaded(call.hass):
+        sessions = [
+            s
+            for s in c.data.sessions
+            if s["movie_id"] == movie["id"]
+            and s["start"] > now
+            and start.isoformat() <= s["start"].date().isoformat() < end
+        ]
+        if sessions:
+            every += [(s, c.data.theater.get("name")) for s in sessions]
+            theaters.append(
+                {
+                    "theater": theater_summary(c.data.theater),
+                    "sessions": [session_out(s) for s in sessions],
+                    "cheapest": min(
+                        (s["price"] for s in sessions if s["price"]), default=None
+                    ),
+                }
+            )
+    theaters.sort(key=lambda t: t["sessions"][0]["start"])
+    priced = [x for x in every if x[0]["price"]]
+    pick = lambda x: x and {**session_out(x[0]), "theater": x[1]}  # noqa: E731
+    return {
+        "movie": movie,
+        "theaters": theaters,
+        "earliest": pick(min(every, key=lambda x: x[0]["start"], default=None)),
+        "cheapest": pick(min(priced, key=lambda x: x[0]["price"], default=None)),
+    }
+
+
+async def _get_session(call: ServiceCall) -> dict[str, Any]:
+    sid = call.data["session_id"]
+    for c in _loaded(call.hass):
+        session = next((s for s in c.data.sessions if s["id"] == sid), None)
+        if session:
+            booking = await c.booking(session, with_map=call.data["seat_map"])
+            return {
+                "session": session_out(session),
+                "movie": c.data.movies.get(session["movie_id"]),
+                "theater": theater_summary(c.data.theater),
+                **booking,
+            }
+    raise ServiceValidationError(f"Sessão {sid} não está na programação carregada")
+
+
+async def _watch(call: ServiceCall) -> dict[str, Any]:
+    wl: Watchlist = call.hass.data[DOMAIN]
+    movie = match_movie(call.data["movie"], wl.known_movies())
+    fmt = (call.data.get("format") or "").strip().upper() or None
+    item = wl.add(
+        movie["title"] if movie else call.data["movie"], movie and movie["id"], fmt
+    )
+    return {**item, "status_text": wl.describe(item)}
+
+
+async def _unwatch(call: ServiceCall) -> None:
+    wl: Watchlist = call.hass.data[DOMAIN]
+    item = wl.find(call.data["movie"]) or (
+        (m := match_movie(call.data["movie"], wl.known_movies())) and wl.find(m["id"])
+    )
+    if item is None:
+        raise ServiceValidationError(f"{call.data['movie']} não está na lista")
+    wl.remove([item["uid"]])
+
+
+def _theater_phrase(c: IngressoCoordinator, now: Any) -> str:
+    name = c.data.theater.get("name")
+    today = [s for s in c.data.upcoming(now) if s["start"].date() == now.date()]
+    if not today:
+        return f"No {name} não tem mais sessão hoje."
+    by_movie: dict[str, list[str]] = {}
+    for s in today:
+        by_movie.setdefault(s["title"], []).append(_hm(s["start"]))
+    films = "; ".join(
+        f"{t} às {', '.join(h[:3])}" for t, h in list(by_movie.items())[:6]
+    )
+    cheap = min((s["price"] for s in today if s["price"]), default=None)
+    return f"No {name} hoje: {films}." + (
+        f" A partir de {_money(cheap)}." if cheap else ""
+    )
+
+
+async def _summary(call: ServiceCall) -> dict[str, Any]:
+    """Frases prontas pra falar (Alexa) ou notificar."""
+    hass = call.hass
+    now = dt_util.now()
+    entry = _entry(hass, call) if call.data else None
+    if entry is not None:
+        return {"texto": _theater_phrase(entry.runtime_data, now)}
+    coords = _loaded(hass)
+    today = [
+        (s, c.data.theater.get("name"))
+        for c in coords
+        for s in c.data.upcoming(now)
+        if s["start"].date() == now.date()
+    ]
+    if not today:
+        return {"texto": "Não tem mais sessão hoje nos seus cinemas."}
+    titles = sorted({s["title"] for s, _ in today})
+    nxt = min(today, key=lambda x: x[0]["start"])
+    parts = [
+        f"Hoje tem {len(titles)} filmes nos seus cinemas: {', '.join(titles[:8])}.",
+        f"A próxima sessão é {nxt[0]['title']} às {_hm(nxt[0]['start'])} no {nxt[1]}.",
+    ]
+    if priced := [x for x in today if x[0]["price"]]:
+        cheap = min(priced, key=lambda x: x[0]["price"])
+        parts.append(
+            f"A mais barata é {_money(cheap[0]['price'])}, {cheap[0]['title']} no {cheap[1]}."
+        )
+    wl: Watchlist = hass.data[DOMAIN]
+    for item in [i for i in wl.items if i["status"] == "needs_action"][:3]:
+        st = wl.status(item)
+        if st["theaters"] and st["theaters"][0]["day"] == now.date().isoformat():
+            t = st["theaters"][0]
+            parts.append(
+                f"Da sua lista, {item['summary']} passa às {t['time'].replace(':', 'h')} no {t['theater']}."
+            )
+    return {"texto": " ".join(parts)}
+
+
 @callback
 def async_setup_services(hass: HomeAssistant) -> None:
     """Registra as ações."""
@@ -126,3 +292,16 @@ def async_setup_services(hass: HomeAssistant) -> None:
     hass.services.async_register(
         DOMAIN, "get_movies", _get_movies, MOVIES_SCHEMA, SupportsResponse.ONLY
     )
+    hass.services.async_register(
+        DOMAIN, "compare", _compare, COMPARE_SCHEMA, SupportsResponse.ONLY
+    )
+    hass.services.async_register(
+        DOMAIN, "get_session", _get_session, SESSION_SCHEMA, SupportsResponse.ONLY
+    )
+    hass.services.async_register(
+        DOMAIN, "get_summary", _summary, SUMMARY_SCHEMA, SupportsResponse.ONLY
+    )
+    hass.services.async_register(
+        DOMAIN, "watch", _watch, WATCH_SCHEMA, SupportsResponse.OPTIONAL
+    )
+    hass.services.async_register(DOMAIN, "unwatch", _unwatch, UNWATCH_SCHEMA)

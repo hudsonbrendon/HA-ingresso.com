@@ -73,6 +73,18 @@
       },
       "proxima_estreia": {
         "name": "Próxima estreia"
+      },
+      "ocupacao_proxima_sessao": {
+        "name": "Ocupação da próxima sessão"
+      },
+      "assentos_livres_proxima_sessao": {
+        "name": "Assentos livres na próxima sessão"
+      },
+      "sessoes_lotando_hoje": {
+        "name": "Sessões lotando hoje"
+      },
+      "menor_meia_entrada": {
+        "name": "Menor meia-entrada hoje"
       }
     },
     "binary_sensor": {
@@ -97,6 +109,11 @@
       },
       "estreias": {
         "name": "Estreias"
+      }
+    },
+    "todo": {
+      "lista_de_interesse": {
+        "name": "Lista de interesse"
       }
     }
   },
@@ -138,6 +155,76 @@
         "days": {
           "name": "Dias",
           "description": "Estreias até quantos dias à frente."
+        }
+      }
+    },
+    "compare": {
+      "name": "Comparar cinemas",
+      "description": "Sessões de um filme em todos os cinemas configurados, com a mais cedo e a mais barata.",
+      "fields": {
+        "movie": {
+          "name": "Filme",
+          "description": "Título (ou parte) ou ID."
+        },
+        "date": {
+          "name": "A partir de",
+          "description": "Primeiro dia. Padrão: hoje."
+        },
+        "days": {
+          "name": "Dias",
+          "description": "Quantos dias olhar."
+        }
+      }
+    },
+    "get_session": {
+      "name": "Detalhes da sessão",
+      "description": "Assentos livres/ocupados, mapa da sala e tipos de ingresso (inteira, meia) ao vivo.",
+      "fields": {
+        "session_id": {
+          "name": "Sessão",
+          "description": "ID da sessão (vem em get_schedule)."
+        },
+        "seat_map": {
+          "name": "Mapa de assentos",
+          "description": "Incluir o mapa cadeira por cadeira."
+        }
+      }
+    },
+    "get_summary": {
+      "name": "Resumo falado",
+      "description": "Frase pronta com a programação de hoje (de um cinema ou de todos) para Alexa ou notificação.",
+      "fields": {
+        "entity_id": {
+          "name": "Entidade",
+          "description": "Entidade de um cinema. Vazio = todos."
+        },
+        "config_entry_id": {
+          "name": "Cinema",
+          "description": "Entrada do cinema."
+        }
+      }
+    },
+    "watch": {
+      "name": "Acompanhar filme",
+      "description": "Põe o filme na lista de interesse: avisa pré-venda, estreia e sessões (opcionalmente só num formato).",
+      "fields": {
+        "movie": {
+          "name": "Filme",
+          "description": "Título (pode ser um que ainda não foi anunciado) ou ID."
+        },
+        "format": {
+          "name": "Formato",
+          "description": "Ex.: D-BOX, 3D, LEG, VIP."
+        }
+      }
+    },
+    "unwatch": {
+      "name": "Parar de acompanhar",
+      "description": "Tira o filme da lista de interesse.",
+      "fields": {
+        "movie": {
+          "name": "Filme",
+          "description": "Título ou ID."
         }
       }
     }

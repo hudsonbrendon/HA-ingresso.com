@@ -17,7 +17,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.util import dt as dt_util
 
-from .const import COMING_SOON_DAYS
+from .const import COMING_SOON_DAYS, FULL_THRESHOLD
 from .coordinator import IngressoConfigEntry, IngressoCoordinator, IngressoData
 from .entity import IngressoEntity
 from .logic import day_label, session_out, theater_summary, upcoming_media
@@ -36,8 +36,42 @@ def _brief(s: dict[str, Any] | None) -> dict[str, Any]:
         "sala": s["room"],
         "formatos": s["formats"],
         "preco": s["price"],
+        "meia": s.get("half_price"),
         "link": s["url"],
     }
+
+
+def _next_known(d: IngressoData, now: datetime) -> dict[str, Any] | None:
+    """Próxima sessão com lotação conhecida (as de hoje)."""
+    return next((s for s in d.upcoming(now) if s.get("occupancy")), None)
+
+
+def _occupancy_attrs(d: IngressoData, now: datetime) -> dict[str, Any]:
+    s = _next_known(d, now)
+    if not s:
+        return {}
+    o = s["occupancy"]
+    return {
+        **_brief(s),
+        "livres": o["free"],
+        "ocupados": o["occupied"],
+        "total": o["total"],
+        "acessiveis_livres": o["accessible_free"],
+    }
+
+
+def _filling(d: IngressoData, now: datetime) -> list[dict[str, Any]]:
+    return [
+        s
+        for s in _today(d, now)
+        if s["start"] > now
+        and (s.get("occupancy") or {}).get("pct", 0) >= FULL_THRESHOLD
+    ]
+
+
+def _cheapest_half(d: IngressoData, now: datetime) -> dict[str, Any] | None:
+    halves = [s for s in _today(d, now) if s["start"] > now and s.get("half_price")]
+    return min(halves, key=lambda s: s["half_price"]) if halves else None
 
 
 def _today(d: IngressoData, now: datetime) -> list[dict[str, Any]]:
@@ -174,6 +208,41 @@ THEATER_SENSORS: tuple[IngressoSensorDescription, ...] = (
         suggested_display_precision=2,
         value_fn=lambda d, now: (s := _priciest(d, now)) and s["price"],
         attrs_fn=lambda d, now: _brief(_priciest(d, now)),
+    ),
+    IngressoSensorDescription(
+        key="ocupacao_proxima_sessao",
+        icon="mdi:seat-passenger",
+        native_unit_of_measurement="%",
+        value_fn=lambda d, now: (s := _next_known(d, now)) and s["occupancy"]["pct"],
+        attrs_fn=_occupancy_attrs,
+    ),
+    IngressoSensorDescription(
+        key="assentos_livres_proxima_sessao",
+        icon="mdi:seat",
+        native_unit_of_measurement="assentos",
+        value_fn=lambda d, now: (s := _next_known(d, now)) and s["occupancy"]["free"],
+        attrs_fn=_occupancy_attrs,
+    ),
+    IngressoSensorDescription(
+        key="sessoes_lotando_hoje",
+        icon="mdi:account-group",
+        native_unit_of_measurement="sessões",
+        value_fn=lambda d, now: len(_filling(d, now)),
+        attrs_fn=lambda d, now: {
+            "sessoes": [
+                {**_brief(s), "ocupacao": s["occupancy"]["pct"]}
+                for s in _filling(d, now)
+            ]
+        },
+    ),
+    IngressoSensorDescription(
+        key="menor_meia_entrada",
+        icon="mdi:ticket-percent-outline",
+        device_class=SensorDeviceClass.MONETARY,
+        native_unit_of_measurement="BRL",
+        suggested_display_precision=2,
+        value_fn=lambda d, now: (s := _cheapest_half(d, now)) and s["half_price"],
+        attrs_fn=lambda d, now: _brief(_cheapest_half(d, now)),
     ),
     IngressoSensorDescription(
         key="filmes_em_pre_venda",

@@ -32,18 +32,22 @@ from .const import (
 )
 from .coordinator import IngressoConfigEntry, IngressoCoordinator
 from .services import async_setup_services
+from .watchlist import Watchlist
 
 PLATFORMS: list[Platform] = [
     Platform.BINARY_SENSOR,
     Platform.BUTTON,
     Platform.CALENDAR,
     Platform.SENSOR,
+    Platform.TODO,
 ]
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
 
 async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     """Ações e card do Lovelace (servido pela própria integração)."""
+    hass.data[DOMAIN] = watchlist = Watchlist(hass)
+    await watchlist.async_load()
     async_setup_services(hass)
     version = (await async_get_integration(hass, DOMAIN)).version
     await hass.http.async_register_static_paths(
@@ -87,6 +91,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: IngressoConfigEntry) -> 
         )
     )
     entry.async_on_unload(entry.add_update_listener(_async_options_updated))
+    entry.async_on_unload(coordinator.async_add_listener(hass.data[DOMAIN].async_check))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 
