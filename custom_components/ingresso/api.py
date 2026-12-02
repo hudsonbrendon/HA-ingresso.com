@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from typing import Any
 
 import aiohttp
@@ -44,7 +43,7 @@ class IngressoApiClient:
                     return None
                 resp.raise_for_status()
                 return await resp.json(content_type=None)
-        except (TimeoutError, asyncio.TimeoutError, aiohttp.ClientError) as err:
+        except (TimeoutError, aiohttp.ClientError) as err:
             raise IngressoApiError(f"{path}: {err}") from err
 
     async def states(self) -> list[dict[str, Any]]:

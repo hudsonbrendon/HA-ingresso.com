@@ -188,8 +188,9 @@ THEATER_SENSORS: tuple[IngressoSensorDescription, ...] = (
         device_class=SensorDeviceClass.TIMESTAMP,
         value_fn=lambda d, now: (s := _next(d, now)) and s["start"],
         attrs_fn=lambda d, now: _brief(_next(d, now)),
-        picture_fn=lambda d, now: (s := _next(d, now))
-        and d.movies[s["movie_id"]]["poster"],
+        picture_fn=lambda d, now: (
+            (s := _next(d, now)) and d.movies[s["movie_id"]]["poster"]
+        ),
     ),
     IngressoSensorDescription(
         key="menor_preco",
@@ -313,13 +314,15 @@ CITY_SENSORS: tuple[IngressoSensorDescription, ...] = (
         key="proxima_estreia",
         device_class=SensorDeviceClass.DATE,
         city=True,
-        value_fn=lambda d, now: (m := _next_premieres(d, now))
-        and date.fromisoformat(m[0]["premiere"])
-        or None,
+        value_fn=lambda d, now: (
+            (m := _next_premieres(d, now))
+            and date.fromisoformat(m[0]["premiere"])
+            or None
+        ),
         attrs_fn=lambda d, now: {"filmes": _movie_list(_next_premieres(d, now))},
-        picture_fn=lambda d, now: (m := _next_premieres(d, now))
-        and m[0]["poster"]
-        or None,
+        picture_fn=lambda d, now: (
+            (m := _next_premieres(d, now)) and m[0]["poster"] or None
+        ),
     ),
 )
 

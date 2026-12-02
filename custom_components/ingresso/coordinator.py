@@ -13,13 +13,13 @@ from homeassistant.util import dt as dt_util
 from .api import IngressoApiClient, IngressoApiError, IngressoNotFoundError
 from .const import (
     COMING_SOON_DAYS,
-    EVENT_SCHEDULE,
     CONF_CITY_ID,
     CONF_SCAN_INTERVAL,
     CONF_THEATER,
     CONF_THEATER_NAME,
     CONF_THEATER_URL_KEY,
     DEFAULT_SCAN_INTERVAL,
+    EVENT_SCHEDULE,
     LOGGER,
 )
 from .logic import (

@@ -184,7 +184,7 @@ async def _compare(call: ServiceCall) -> dict[str, Any]:
             )
     theaters.sort(key=lambda t: t["sessions"][0]["start"])
     priced = [x for x in every if x[0]["price"]]
-    pick = lambda x: x and {**session_out(x[0]), "theater": x[1]}  # noqa: E731
+    pick = lambda x: x and {**session_out(x[0]), "theater": x[1]}
     return {
         "movie": movie,
         "theaters": theaters,
