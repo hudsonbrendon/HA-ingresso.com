@@ -1,50 +1,145 @@
 {
-    "config": {
-        "step": {
-            "user": {
-                "title": "Ingresso.com - Select City",
-                "description": "Select the city where you want to check movie listings.",
-                "data": {
-                    "city_id": "City"
-                }
-            },
-            "theater": {
-                "title": "Ingresso.com - Select Theater",
-                "description": "Select a theater in {city_name}.",
-                "data": {
-                    "theater": "Theater"
-                }
-            }
-        },
-        "error": {
-            "cannot_connect": "Failed to connect",
-            "invalid_city": "Please select a valid city",
-            "no_theaters": "No theaters found in {city_name}"
-        },
-        "abort": {
-            "already_configured": "This theater is already configured"
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ingresso.com",
+        "description": "Choose the theater's city.",
+        "data": {
+          "city_id": "City"
         }
+      },
+      "theater": {
+        "title": "Ingresso.com",
+        "description": "Choose a theater in {city_name}.",
+        "data": {
+          "theater": "Theater"
+        }
+      }
     },
-    "options": {
-        "step": {
-            "init": {
-                "title": "Ingresso.com - Update City",
-                "description": "Change the city for movie listings.",
-                "data": {
-                    "city_id": "City"
-                }
-            },
-            "theater": {
-                "title": "Ingresso.com - Update Theater",
-                "description": "Select a theater in {city_name}.",
-                "data": {
-                    "theater": "Theater"
-                }
-            }
-        },
-        "error": {
-            "cannot_connect": "Failed to connect",
-            "no_theaters": "No theaters found in {city_name}"
-        }
+    "abort": {
+      "already_configured": "This theater is already configured",
+      "cannot_connect": "Could not reach Ingresso.com",
+      "no_theaters": "No theaters found in {city_name}"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Updates",
+        "description": "How often to fetch the schedule.",
+        "data": {
+          "scan_interval": "Update interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "filmes_em_cartaz": {
+        "name": "Movies showing"
+      },
+      "sessoes_hoje": {
+        "name": "Showtimes today"
+      },
+      "sessoes_restantes_hoje": {
+        "name": "Remaining showtimes today"
+      },
+      "proxima_sessao": {
+        "name": "Next showtime"
+      },
+      "menor_preco": {
+        "name": "Lowest price"
+      },
+      "maior_preco": {
+        "name": "Highest price"
+      },
+      "filmes_em_pre_venda": {
+        "name": "Movies in pre-sale"
+      },
+      "dias_com_programacao": {
+        "name": "Days with schedule"
+      },
+      "salas": {
+        "name": "Rooms"
+      },
+      "em_cartaz_na_cidade": {
+        "name": "Showing in the city"
+      },
+      "em_breve": {
+        "name": "Coming soon"
+      },
+      "estreias_da_semana": {
+        "name": "Premieres this week"
+      },
+      "proxima_estreia": {
+        "name": "Next premiere"
+      }
+    },
+    "binary_sensor": {
+      "sessao_em_andamento": {
+        "name": "Showtime running"
+      },
+      "tem_sessao_hoje": {
+        "name": "Showtimes left today"
+      },
+      "pre_venda": {
+        "name": "Pre-sale"
+      }
+    },
+    "button": {
+      "atualizar": {
+        "name": "Refresh"
+      }
+    },
+    "calendar": {
+      "programacao": {
+        "name": "Schedule"
+      },
+      "estreias": {
+        "name": "Premieres"
+      }
+    }
+  },
+  "services": {
+    "get_schedule": {
+      "name": "Theater schedule",
+      "description": "Movies and showtimes (time, room, format, price and checkout link) for a day.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "Any entity of the theater."
+        },
+        "config_entry_id": {
+          "name": "Theater",
+          "description": "Theater entry (instead of the entity)."
+        },
+        "date": {
+          "name": "Date",
+          "description": "Schedule day. Default: today."
+        },
+        "movie": {
+          "name": "Movie",
+          "description": "Filter by title (or part of it) or ID."
+        }
+      }
+    },
+    "get_movies": {
+      "name": "City movies",
+      "description": "Movies showing in the city and upcoming premieres.",
+      "fields": {
+        "entity_id": {
+          "name": "Entity",
+          "description": "Any entity of a theater in the city."
+        },
+        "config_entry_id": {
+          "name": "Theater",
+          "description": "Entry of a theater in the city."
+        },
+        "days": {
+          "name": "Days",
+          "description": "Premieres up to this many days ahead."
+        }
+      }
+    }
+  }
 }

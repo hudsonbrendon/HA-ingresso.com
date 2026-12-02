@@ -1,0 +1,450 @@
+[
+ {
+  "id": "25461",
+  "title": "Ciclo",
+  "originalTitle": "Ciclo",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Brasil",
+  "releaseYear": 2026,
+  "priority": 3200,
+  "contentRating": "Verifique a Classificação",
+  "duration": "85",
+  "rating": 0.0,
+  "synopsis": "Um filme de ficção científica e suspense que nos apresenta um futuro assustadoramente possível, onde as coisas saíram ainda mais do controle e o que seria apenas uma “quarentena” virou o novo e totalmente bizarro normal.",
+  "cast": "Felipe Abib, Daniel Furlan, Dani Ornellas, Flávio Bauraqui, Stephanie Lourenço, Rafael Saraiva",
+  "director": "Ian SBF",
+  "directors": "Ian SBF",
+  "imageFeatured": "",
+  "distributor": "O2 Play",
+  "inPreSale": false,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "ciclo",
+  "isPlaying": false,
+  "countIsPlaying": 0,
+  "premiereDate": {
+   "localDate": "2026-12-03T00:00:00+00:00",
+   "isToday": false,
+   "dayOfWeek": "quinta-feira",
+   "dayAndMonth": "03/12",
+   "hour": "00:00",
+   "year": "2026"
+  },
+  "creationDate": "2026-02-27T18:06:06Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/ciclo?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=ciclo",
+  "nationalSiteURL": "https://www.ingresso.com/filme/ciclo?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=ciclo",
+  "images": [
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/ciclo/bdd7bd35-edd9-43ad-aeca-b8fd7c47b2da.webp",
+    "type": "PosterPortrait"
+   }
+  ],
+  "genres": [
+   "Drama",
+   "Ficção Científica",
+   "Thriller"
+  ],
+  "ratingDescriptors": [],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [],
+  "partnershipType": null,
+  "ratingDetails": {
+   "id": 61,
+   "name": "Verifique a Classificação",
+   "label": "?",
+   "displayName": "?",
+   "description": "Consulte a classificação",
+   "color": "#666"
+  },
+  "b2BEventId": null,
+  "cities": []
+ },
+ {
+  "id": "31049",
+  "title": "Para Vigo Me Voy!",
+  "originalTitle": "Para Vigo Me Voy",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Brasil",
+  "releaseYear": 2026,
+  "priority": 3500,
+  "contentRating": "12 anos",
+  "duration": "97",
+  "rating": 0.0,
+  "synopsis": "Documentário que mergulha na obra de Carlos Diegues, cineasta que retratou a história e o espírito do Brasil desde 1961. O longa navega entre os filmes dele e sua trajetória pessoal. Trechos das obras são intercalados com entrevistas do diretor. Acompanhamos a evolução de seu cinema e de seu discurso, costurando esse diálogo com imagens inéditas da última filmagem de Diegues em Deus Ainda é Brasileiro, uma sessão de Bye Bye Brasil no Vidigal em que esteve presente e um grande encontro com artistas que foram companheiros de jornada.",
+  "cast": "Carlos Diegues, Renata Almeida Magalhães, Isabel Diegues, José Bial, Luciana Bezerra, Betty Faria, Antônio Pitanga, Antônio Fagundes, Gilberto Gil",
+  "director": "Lírio Ferreira, Karen Harley",
+  "directors": "Lírio Ferreira, Karen Harley",
+  "imageFeatured": "https://festivaldorio.s3.amazonaws.com/2025/site/ingresso_com/ingresso_filme/paravig_f01cor_2025115665.jpg",
+  "distributor": "Gullane",
+  "inPreSale": true,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "para-vigo-me-voy",
+  "isPlaying": true,
+  "countIsPlaying": 1,
+  "premiereDate": {
+   "localDate": "2026-12-03T00:00:00+00:00",
+   "isToday": false,
+   "dayOfWeek": "quinta-feira",
+   "dayAndMonth": "03/12",
+   "hour": "00:00",
+   "year": "2026"
+  },
+  "creationDate": "2025-09-24T19:42:42Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/para-vigo-me-voy?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=para-vigo-me-voy",
+  "nationalSiteURL": "https://www.ingresso.com/filme/para-vigo-me-voy?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=para-vigo-me-voy",
+  "images": [
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/para-vigo-me-voy/a59aadeb-25c4-4ee6-a03a-12c09742eda9.webp",
+    "type": "PosterPortrait"
+   },
+   {
+    "url": "https://festivaldorio.s3.amazonaws.com/2025/site/ingresso_com/ingresso_filme/paravig_f01cor_2025115665.jpg",
+    "type": "PosterHorizontal"
+   }
+  ],
+  "genres": [
+   "Documentário",
+   "Musical"
+  ],
+  "ratingDescriptors": [
+   "Drogas Lícitas",
+   "Linguagem Imprópria",
+   "Nudez",
+   "Violência"
+  ],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [],
+  "partnershipType": null,
+  "ratingDetails": {
+   "id": 1,
+   "name": "12 anos",
+   "label": "12",
+   "displayName": "12 anos",
+   "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+   "color": "#FBC115"
+  },
+  "b2BEventId": null,
+  "cities": []
+ },
+ {
+  "id": "31051",
+  "title": "Uma Em Mil",
+  "originalTitle": "Uma em Mil",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Brasil",
+  "releaseYear": 2025,
+  "priority": 3500,
+  "contentRating": "10 anos",
+  "duration": "70",
+  "rating": 0.0,
+  "synopsis": "É bem normal dizerem que 'uma em mil' são as chances de uma pessoa nascer com Down. Este filme é dirigido por dois irmãos, e o mais jovem tem a síndrome. Juntos, eles tentam entender por que um deles nunca trocou uma lâmpada na vida e descobrem o que a invenção do rádio tem a ver com a invenção da escada. Isso mesmo, este não é um filme normal.",
+  "cast": "Tiago Rubert, Cleber Puntel, Giselda Salete Rubert, Olinda Dal Ri Puntel, Jonatas Rubert",
+  "director": "Jonatas Rubert, Tiago Rubert",
+  "directors": "Jonatas Rubert, Tiago Rubert",
+  "imageFeatured": "https://festivaldorio.s3.amazonaws.com/2025/site/ingresso_com/ingresso_filme/umaemm_f01cor_2025115347.jpg",
+  "distributor": "Alata",
+  "inPreSale": true,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "uma-em-mil",
+  "isPlaying": true,
+  "countIsPlaying": 2,
+  "premiereDate": {
+   "localDate": "2026-12-03T00:00:00+00:00",
+   "isToday": false,
+   "dayOfWeek": "quinta-feira",
+   "dayAndMonth": "03/12",
+   "hour": "00:00",
+   "year": "2026"
+  },
+  "creationDate": "2025-09-24T19:46:28Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/uma-em-mil?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=uma-em-mil",
+  "nationalSiteURL": "https://www.ingresso.com/filme/uma-em-mil?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=uma-em-mil",
+  "images": [
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/uma-em-mil/356b4d0a-1536-4e3a-a5b8-8d3fb470696f.webp",
+    "type": "PosterPortrait"
+   },
+   {
+    "url": "https://festivaldorio.s3.amazonaws.com/2025/site/ingresso_com/ingresso_filme/umaemm_f01cor_2025115347.jpg",
+    "type": "PosterHorizontal"
+   }
+  ],
+  "genres": [
+   "Documentário",
+   "Musical"
+  ],
+  "ratingDescriptors": [
+   "Temas Sensíveis"
+  ],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [
+   {
+    "type": "YouTube",
+    "url": "https://www.youtube.com/watch?v=r4nH5or1pmA",
+    "embeddedUrl": "//www.youtube.com/embed/r4nH5or1pmA"
+   }
+  ],
+  "partnershipType": null,
+  "ratingDetails": {
+   "id": 29,
+   "name": "10 anos",
+   "label": "10",
+   "displayName": "10 anos",
+   "description": "Temas Sensíveis, Violência.",
+   "color": "#0095DA"
+  },
+  "b2BEventId": null,
+  "cities": []
+ },
+ {
+  "id": "31536",
+  "title": "Noite Ainda Mais Infeliz",
+  "originalTitle": "Violent Night 2",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Estados Unidos",
+  "releaseYear": 2026,
+  "priority": 3200,
+  "contentRating": "16 anos",
+  "duration": "110",
+  "rating": 0.0,
+  "synopsis": "Encalhado em um shopping em ruínas em Nova Jersey e isolado do Pólo Norte, o Papai Noel está preso fazendo justiça violenta a um implacável Senhor do Crime e seus capangas que invadem o shopping da cidade.",
+  "cast": "David Harbour, Maggie Nicole Robertson, Kristen Bell",
+  "director": "Tommy Wirkola ",
+  "directors": "Tommy Wirkola ",
+  "imageFeatured": "https://ingresso-a.akamaihd.net/prd/img/movie/noite-ainda-mais-infeliz/14188c0a-9904-4358-9733-f47a088b52f9.webp",
+  "distributor": "Universal Pictures Brasil",
+  "inPreSale": true,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "noite-ainda-mais-infeliz",
+  "isPlaying": true,
+  "countIsPlaying": 89,
+  "premiereDate": {
+   "localDate": "2026-12-03T00:00:00+00:00",
+   "isToday": false,
+   "dayOfWeek": "quinta-feira",
+   "dayAndMonth": "03/12",
+   "hour": "00:00",
+   "year": "2026"
+  },
+  "creationDate": "2025-10-24T20:46:00Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/noite-ainda-mais-infeliz?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=noite-ainda-mais-infeliz",
+  "nationalSiteURL": "https://www.ingresso.com/filme/noite-ainda-mais-infeliz?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=noite-ainda-mais-infeliz",
+  "images": [
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/noite-ainda-mais-infeliz/00e1008c-0b36-481b-90e5-1ba7ec2a52c0.webp",
+    "type": "PosterPortrait"
+   },
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/noite-ainda-mais-infeliz/14188c0a-9904-4358-9733-f47a088b52f9.webp",
+    "type": "PosterHorizontal"
+   }
+  ],
+  "genres": [
+   "Ação",
+   "Comédia"
+  ],
+  "ratingDescriptors": [
+   "Drogas Lícitas",
+   "Linguagem Imprópria",
+   "Violência Extrema"
+  ],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [
+   {
+    "type": "YouTube",
+    "url": "https://www.youtube.com/watch?v=S8Fhw8gHGl8",
+    "embeddedUrl": "//www.youtube.com/embed/S8Fhw8gHGl8"
+   }
+  ],
+  "partnershipType": null,
+  "ratingDetails": {
+   "id": 4,
+   "name": "16 anos",
+   "label": "16",
+   "displayName": "16 anos",
+   "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+   "color": "#EC1D25"
+  },
+  "b2BEventId": null,
+  "cities": []
+ },
+ {
+  "id": "31958",
+  "title": "O Nascimento De Cristo: Zero D.C",
+  "originalTitle": "Zero AD",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Estados Unidos",
+  "releaseYear": 2025,
+  "priority": 3200,
+  "contentRating": "12 anos",
+  "duration": "105",
+  "rating": 0.0,
+  "synopsis": "Um rei consumido pelo medo recebe uma profecia sobre o nascimento de uma criança que ameaça seu reinado. Determinado a impedir o cumprimento dessa promessa divina, ele ordenou a morte do menino. Mas uma mãe, guiada pela fé, protege seu filho e aceita o plano de Deus. Em meio à perseguição, uma batalha espiritual se desenrola pela salvação da humanidade. Esta é a origem de uma fé que mudará o mundo para sempre.",
+  "cast": "Deva Cassel, Sam Worthington, Ben Mendelsohn",
+  "director": "Alejandro Monteverde",
+  "directors": "Alejandro Monteverde",
+  "imageFeatured": "https://ingresso-a.akamaihd.net/prd/img/movie/o-nascimento-de-cristo-zero-d-c/3f9bb918-0ed9-4a3e-922c-6ba871c81c77.webp",
+  "distributor": "Imagem Filmes",
+  "inPreSale": true,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "o-nascimento-de-cristo-zero-d-c",
+  "isPlaying": true,
+  "countIsPlaying": 193,
+  "premiereDate": {
+   "localDate": "2026-12-03T00:00:00+00:00",
+   "isToday": false,
+   "dayOfWeek": "quinta-feira",
+   "dayAndMonth": "03/12",
+   "hour": "00:00",
+   "year": "2026"
+  },
+  "creationDate": "2026-06-01T19:55:11Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/o-nascimento-de-cristo-zero-d-c?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=o-nascimento-de-cristo-zero-d-c",
+  "nationalSiteURL": "https://www.ingresso.com/filme/o-nascimento-de-cristo-zero-d-c?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=o-nascimento-de-cristo-zero-d-c",
+  "images": [
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/o-nascimento-de-cristo-zero-d-c/4107e0c6-365c-4e3f-9715-baa41f5f3412.webp",
+    "type": "PosterPortrait"
+   },
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/o-nascimento-de-cristo-zero-d-c/3f9bb918-0ed9-4a3e-922c-6ba871c81c77.webp",
+    "type": "PosterHorizontal"
+   }
+  ],
+  "genres": [
+   "Drama",
+   "Suspense"
+  ],
+  "ratingDescriptors": [
+   "Drogas Lícitas",
+   "Violência"
+  ],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [
+   {
+    "type": "YouTube",
+    "url": "https://www.youtube.com/watch?v=nCOnEO_dqy8",
+    "embeddedUrl": "//www.youtube.com/embed/nCOnEO_dqy8"
+   },
+   {
+    "type": "YouTube",
+    "url": "https://www.youtube.com/watch?v=iuHoCruT8qo",
+    "embeddedUrl": "//www.youtube.com/embed/iuHoCruT8qo"
+   }
+  ],
+  "partnershipType": null,
+  "ratingDetails": {
+   "id": 1,
+   "name": "12 anos",
+   "label": "12",
+   "displayName": "12 anos",
+   "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+   "color": "#FBC115"
+  },
+  "b2BEventId": null,
+  "cities": []
+ },
+ {
+  "id": "32075",
+  "title": "Fiz Um Foguete Imaginando Que Você Vinha",
+  "originalTitle": "Fiz Um Foguete Imaginando Que Você Vinha",
+  "type": "Filme",
+  "movieIdUrl": "",
+  "ancineId": "",
+  "countryOrigin": "Brasil",
+  "releaseYear": 2026,
+  "priority": 3200,
+  "contentRating": "14 anos",
+  "duration": "92",
+  "rating": 0.0,
+  "synopsis": "No zumbido silencioso de uma ressonância magnética, Rosa (50) é orientada a evocar uma lembrança feliz. Em uma viagem pelo seu subconsciente, ela revisita o passado e reconstrói um episódio que nunca viveu: uma travessia com sua mãe, Dalva, mulher livre e irreverente que chegou a ser presa por matar um homem prestes a cometer um feminicídio. Crescida na ausência da mãe, Rosa carrega culpa e medo dessa história. Agora, suspensa entre a vida e uma memória inventada, ela imagina um reencontro que se transforma em tentativa de cura e reconciliação.",
+  "cast": "Verônica Cavalcanti, Luciana Souza, Fabíola Líper, Christiane de Lavor, Ridson Reis, Pedro Domingues, Lua Arellano, Paulo Ess, Max Eluard, Jéssica Teixeira, Higor Fernandes",
+  "director": "Janaína Marques",
+  "directors": "Janaína Marques",
+  "imageFeatured": "",
+  "distributor": "Moçambique Audiovisual",
+  "inPreSale": true,
+  "isReexhibition": false,
+  "isComingSoon": true,
+  "urlKey": "fiz-um-foguete-imaginando-que-voce-vinha",
+  "isPlaying": true,
+  "countIsPlaying": 2,
+  "premiereDate": {
+   "localDate": "2026-12-03T00:00:00+00:00",
+   "isToday": false,
+   "dayOfWeek": "quinta-feira",
+   "dayAndMonth": "03/12",
+   "hour": "00:00",
+   "year": "2026"
+  },
+  "creationDate": "2026-05-26T19:54:54Z",
+  "city": "Rio de Janeiro",
+  "siteURL": "https://www.ingresso.com/filme/fiz-um-foguete-imaginando-que-voce-vinha?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=fiz-um-foguete-imaginando-que-voce-vinha",
+  "nationalSiteURL": "https://www.ingresso.com/filme/fiz-um-foguete-imaginando-que-voce-vinha?city=rio-de-janeiro&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=fiz-um-foguete-imaginando-que-voce-vinha",
+  "images": [
+   {
+    "url": "https://ingresso-a.akamaihd.net/prd/img/movie/fiz-um-foguete-imaginando-que-voce-vinha/9fc4b0c3-d97a-4e35-9c85-899734bb33f9.webp",
+    "type": "PosterPortrait"
+   }
+  ],
+  "genres": [
+   "Drama",
+   "Fantasia"
+  ],
+  "ratingDescriptors": [
+   "Drogas",
+   "Linguagem Imprópria",
+   "Violência"
+  ],
+  "accessibilityHubs": [],
+  "completeTags": [],
+  "tags": [],
+  "trailers": [
+   {
+    "type": "YouTube",
+    "url": "https://www.youtube.com/watch?v=NmW_nB-679E",
+    "embeddedUrl": "//www.youtube.com/embed/NmW_nB-679E"
+   }
+  ],
+  "partnershipType": null,
+  "ratingDetails": {
+   "id": 2,
+   "name": "14 anos",
+   "label": "14",
+   "displayName": "14 anos",
+   "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Temas Sensíveis, Violência, Estigma ou Preconceito.",
+   "color": "#F58220"
+  },
+  "b2BEventId": null,
+  "cities": []
+ }
+]

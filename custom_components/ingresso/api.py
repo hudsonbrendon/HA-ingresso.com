@@ -1,93 +1,95 @@
-"""Cliente da API Ingresso.com."""
+"""Cliente da API pública de conteúdo da Ingresso.com (api-content.ingresso.com/v0)."""
 
 from __future__ import annotations
 
-import logging
-import socket
+import asyncio
 from typing import Any
 
 import aiohttp
-import async_timeout
 
-from .const import BASE_URL, THEATER_URL
+from .const import API_URL
 
-_LOGGER = logging.getLogger(__name__)
-
-
-class IngressoApiClientError(Exception):
-    """Exceção para indicar um erro geral na API."""
+TIMEOUT = aiohttp.ClientTimeout(total=30)
 
 
-class IngressoApiClientCommunicationError(IngressoApiClientError):
-    """Exceção para indicar um erro de comunicação."""
+class IngressoApiError(Exception):
+    """Falha ao falar com a API."""
 
 
-class IngressoApiClientAuthenticationError(IngressoApiClientError):
-    """Exceção para indicar um erro de autenticação."""
-
-
-def _verify_response_or_raise(response: aiohttp.ClientResponse) -> None:
-    """Verificar se a resposta é válida."""
-    if response.status in (401, 403):
-        msg = "Credenciais inválidas"
-        raise IngressoApiClientAuthenticationError(msg)
-    response.raise_for_status()
+class IngressoNotFoundError(IngressoApiError):
+    """Recurso não existe mais (ex.: cinema mudou de ID)."""
 
 
 class IngressoApiClient:
-    """Cliente da API Ingresso.com."""
+    """Endpoints usados pela integração. Todos públicos, sem autenticação."""
 
-    def __init__(
-        self,
-        city_id: int,
-        partnership: str,
-        session: aiohttp.ClientSession,
-        theater: str = None,  # noqa: RUF013
-    ) -> None:
-        """Inicializar cliente da API Ingresso.com."""
-        self._city_id = city_id
-        self._partnership = partnership
+    def __init__(self, session: aiohttp.ClientSession, partnership: str) -> None:
+        """Inicializa o cliente."""
         self._session = session
-        self._theater = theater
+        self._partnership = partnership
 
-    async def async_get_movies(self) -> Any:
-        """Obter dados de filmes da API."""
-        if self._theater:
-            url = THEATER_URL.format(self._city_id, self._partnership, self._theater)
-        else:
-            url = BASE_URL.format(self._city_id, self._partnership)
+    async def _get(self, path: str, params: dict[str, Any] | None = None) -> Any:
+        try:
+            async with self._session.get(
+                f"{API_URL}{path}",
+                params=params,
+                timeout=TIMEOUT,
+                headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json"},
+            ) as resp:
+                if resp.status == 404:
+                    raise IngressoNotFoundError(path)
+                if resp.status == 204:
+                    return None
+                resp.raise_for_status()
+                return await resp.json(content_type=None)
+        except (TimeoutError, asyncio.TimeoutError, aiohttp.ClientError) as err:
+            raise IngressoApiError(f"{path}: {err}") from err
 
-        return await self._api_wrapper(
-            method="get",
-            url=url,
-            headers={"User-Agent": "Mozilla/5.0"},
+    async def states(self) -> list[dict[str, Any]]:
+        """Estados com suas cidades."""
+        return await self._get("/states") or []
+
+    async def cities(self) -> list[dict[str, Any]]:
+        """Todas as cidades atendidas, em ordem alfabética."""
+        cities = [c for s in await self.states() for c in s.get("cities") or []]
+        return sorted(cities, key=lambda c: (c["name"], c["uf"]))
+
+    async def theaters(self, city_id: str) -> list[dict[str, Any]]:
+        """Cinemas de uma cidade."""
+        data = await self._get(
+            f"/theaters/city/{city_id}/partnership/{self._partnership}"
+        )
+        return (data or {}).get("items") or []
+
+    async def theater(self, theater_id: str) -> dict[str, Any]:
+        """Detalhes do cinema (endereço, telefone, salas, geolocalização)."""
+        return await self._get(
+            f"/theaters/{theater_id}/partnership/{self._partnership}"
         )
 
-    async def _api_wrapper(
-        self,
-        method: str,
-        url: str,
-        data: dict | None = None,
-        headers: dict | None = None,
-    ) -> Any:
-        """Obter informações da API."""
-        try:
-            async with async_timeout.timeout(30):
-                response = await self._session.request(
-                    method=method,
-                    url=url,
-                    headers=headers,
-                    json=data,
-                )
-                _verify_response_or_raise(response)
-                return await response.json()
+    async def event(self, event_id: str) -> dict[str, Any]:
+        """Detalhes do filme (sinopse, elenco, direção, estreia)."""
+        return await self._get(f"/events/{event_id}/partnership/{self._partnership}")
 
-        except TimeoutError as exception:
-            msg = f"Erro de tempo limite ao buscar informações - {exception}"
-            raise IngressoApiClientCommunicationError(msg) from exception
-        except (aiohttp.ClientError, socket.gaierror) as exception:
-            msg = f"Erro ao buscar informações - {exception}"
-            raise IngressoApiClientCommunicationError(msg) from exception
-        except Exception as exception:  # pylint: disable=broad-except
-            msg = f"Algo realmente errado aconteceu! - {exception}"
-            raise IngressoApiClientError(msg) from exception
+    async def sessions(self, city_id: str, theater_id: str) -> list[dict[str, Any]]:
+        """Programação completa do cinema (~30 dias), agrupada por dia → filme → sala."""
+        return (
+            await self._get(
+                f"/sessions/city/{city_id}/theater/{theater_id}/partnership/{self._partnership}"
+            )
+            or []
+        )
+
+    async def now_playing_city(self, city_id: str) -> list[dict[str, Any]]:
+        """Filmes em cartaz na cidade (todos os cinemas)."""
+        data = await self._get(
+            f"/events/city/{city_id}/partnership/{self._partnership}"
+        )
+        return (data or {}).get("items") or []
+
+    async def coming_soon(self, city_id: str) -> list[dict[str, Any]]:
+        """Próximas estreias (a API ignora a cidade e devolve a lista nacional)."""
+        data = await self._get(
+            f"/events/coming-soon/partnership/{self._partnership}", {"cityId": city_id}
+        )
+        return (data or {}).get("items") or []
