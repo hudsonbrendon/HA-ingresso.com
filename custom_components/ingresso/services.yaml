@@ -1,23 +1,87 @@
-get_movies:
-  name: Get movies
-  description: Fetch the movies showing at a theater and store them in the ingresso.service_result state.
+get_schedule:
   fields:
-    city_id:
-      name: City ID
-      description: Ingresso.com city ID.
-      required: true
-      example: "1"
+    entity_id:
+      selector:
+        entity:
+          integration: ingresso
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: ingresso
+    date:
+      selector:
+        date:
+    movie:
+      example: "Duna"
       selector:
         text:
-    partnership:
-      name: Partnership
-      description: Theater partnership slug.
+get_movies:
+  fields:
+    entity_id:
+      selector:
+        entity:
+          integration: ingresso
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: ingresso
+    days:
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 730
+          unit_of_measurement: dias
+compare:
+  fields:
+    movie:
+      required: true
+      example: "Duna"
+      selector:
+        text:
+    date:
+      selector:
+        date:
+    days:
+      default: 7
+      selector:
+        number:
+          min: 1
+          max: 30
+get_session:
+  fields:
+    session_id:
       required: true
       selector:
         text:
-    theater:
-      name: Theater
-      description: Theater ID (optional).
-      required: false
+    seat_map:
+      default: true
+      selector:
+        boolean:
+get_summary:
+  fields:
+    entity_id:
+      selector:
+        entity:
+          integration: ingresso
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: ingresso
+watch:
+  fields:
+    movie:
+      required: true
+      example: "Duna - Parte 3"
+      selector:
+        text:
+    format:
+      example: "D-BOX"
+      selector:
+        text:
+unwatch:
+  fields:
+    movie:
+      required: true
       selector:
         text:

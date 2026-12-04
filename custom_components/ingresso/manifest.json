@@ -1,19 +1,13 @@
 {
   "domain": "ingresso",
   "name": "Ingresso.com",
-  "after_dependencies": [],
-  "codeowners": [
-    "@hudsonbrendon"
-  ],
+  "codeowners": ["@hudsonbrendon"],
   "config_flow": true,
-  "dependencies": [],
+  "dependencies": ["frontend", "http"],
   "documentation": "https://github.com/hudsonbrendon/HA-ingresso.com",
-  "homekit": {},
   "integration_type": "service",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/hudsonbrendon/HA-ingresso.com/issues",
   "requirements": [],
-  "ssdp": [],
-  "version": "3.0.4",
-  "zeroconf": []
+  "version": "4.0.0"
 }

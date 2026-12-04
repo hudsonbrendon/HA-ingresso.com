@@ -1,62 +1,232 @@
 {
-    "config": {
-        "step": {
-            "user": {
-                "title": "Ingresso.com - Selecionar Cidade",
-                "description": "Selecione a cidade onde deseja verificar os filmes em cartaz.",
-                "data": {
-                    "city_id": "Cidade"
-                }
-            },
-            "theater": {
-                "title": "Ingresso.com - Selecionar Cinema",
-                "description": "Selecione um cinema em {city_name}.",
-                "data": {
-                    "theater": "Cinema"
-                }
-            }
-        },
-        "error": {
-            "cannot_connect": "Falha na conexão",
-            "invalid_city": "Por favor, selecione uma cidade válida",
-            "no_theaters": "Nenhum cinema encontrado em {city_name}"
-        },
-        "abort": {
-            "already_configured": "Este cinema já está configurado"
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ingresso.com",
+        "description": "Escolha a cidade do cinema.",
+        "data": {
+          "city_id": "Cidade"
         }
+      },
+      "theater": {
+        "title": "Ingresso.com",
+        "description": "Escolha o cinema em {city_name}.",
+        "data": {
+          "theater": "Cinema"
+        }
+      }
     },
-    "options": {
-        "step": {
-            "init": {
-                "title": "Ingresso.com - Atualizar Cidade",
-                "description": "Altere a cidade para filmes em cartaz.",
-                "data": {
-                    "city_id": "Cidade"
-                }
-            },
-            "theater": {
-                "title": "Ingresso.com - Atualizar Cinema",
-                "description": "Selecione um cinema em {city_name}.",
-                "data": {
-                    "theater": "Cinema"
-                }
-            }
-        },
-        "error": {
-            "cannot_connect": "Falha na conexão",
-            "no_theaters": "Nenhum cinema encontrado em {city_name}"
-        }
-    },
-    "entity": {
-        "sensor": {
-            "ingresso": {
-                "name": "Ingresso.com",
-                "state_attributes": {
-                    "last_updated": "Última Atualização",
-                    "theater_name": "Nome do Cinema",
-                    "city_name": "Nome da Cidade"
-                }
-            }
-        }
+    "abort": {
+      "already_configured": "Este cinema já está configurado",
+      "cannot_connect": "Não foi possível falar com a Ingresso.com",
+      "no_theaters": "Nenhum cinema encontrado em {city_name}"
     }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Atualização",
+        "description": "De quanto em quanto tempo consultar a programação.",
+        "data": {
+          "scan_interval": "Intervalo de atualização"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "filmes_em_cartaz": {
+        "name": "Filmes em cartaz"
+      },
+      "sessoes_hoje": {
+        "name": "Sessões hoje"
+      },
+      "sessoes_restantes_hoje": {
+        "name": "Sessões restantes hoje"
+      },
+      "proxima_sessao": {
+        "name": "Próxima sessão"
+      },
+      "menor_preco": {
+        "name": "Menor preço"
+      },
+      "maior_preco": {
+        "name": "Maior preço"
+      },
+      "filmes_em_pre_venda": {
+        "name": "Filmes em pré-venda"
+      },
+      "dias_com_programacao": {
+        "name": "Dias com programação"
+      },
+      "salas": {
+        "name": "Salas"
+      },
+      "em_cartaz_na_cidade": {
+        "name": "Em cartaz na cidade"
+      },
+      "em_breve": {
+        "name": "Em breve"
+      },
+      "estreias_da_semana": {
+        "name": "Estreias da semana"
+      },
+      "proxima_estreia": {
+        "name": "Próxima estreia"
+      },
+      "ocupacao_proxima_sessao": {
+        "name": "Ocupação da próxima sessão"
+      },
+      "assentos_livres_proxima_sessao": {
+        "name": "Assentos livres na próxima sessão"
+      },
+      "sessoes_lotando_hoje": {
+        "name": "Sessões lotando hoje"
+      },
+      "menor_meia_entrada": {
+        "name": "Menor meia-entrada hoje"
+      }
+    },
+    "binary_sensor": {
+      "sessao_em_andamento": {
+        "name": "Sessão em andamento"
+      },
+      "tem_sessao_hoje": {
+        "name": "Tem sessão hoje"
+      },
+      "pre_venda": {
+        "name": "Pré-venda"
+      }
+    },
+    "button": {
+      "atualizar": {
+        "name": "Atualizar"
+      }
+    },
+    "calendar": {
+      "programacao": {
+        "name": "Programação"
+      },
+      "estreias": {
+        "name": "Estreias"
+      }
+    },
+    "todo": {
+      "lista_de_interesse": {
+        "name": "Lista de interesse"
+      }
+    }
+  },
+  "services": {
+    "get_schedule": {
+      "name": "Programação do cinema",
+      "description": "Filmes e sessões (horário, sala, formato, preço e link de compra) de um dia.",
+      "fields": {
+        "entity_id": {
+          "name": "Entidade",
+          "description": "Qualquer entidade do cinema."
+        },
+        "config_entry_id": {
+          "name": "Cinema",
+          "description": "Entrada do cinema (alternativa à entidade)."
+        },
+        "date": {
+          "name": "Data",
+          "description": "Dia da programação. Padrão: hoje."
+        },
+        "movie": {
+          "name": "Filme",
+          "description": "Filtra pelo título (parte dele) ou ID."
+        }
+      }
+    },
+    "get_movies": {
+      "name": "Filmes da cidade",
+      "description": "Filmes em cartaz na cidade e próximas estreias.",
+      "fields": {
+        "entity_id": {
+          "name": "Entidade",
+          "description": "Qualquer entidade de um cinema da cidade."
+        },
+        "config_entry_id": {
+          "name": "Cinema",
+          "description": "Entrada de um cinema da cidade."
+        },
+        "days": {
+          "name": "Dias",
+          "description": "Estreias até quantos dias à frente."
+        }
+      }
+    },
+    "compare": {
+      "name": "Comparar cinemas",
+      "description": "Sessões de um filme em todos os cinemas configurados, com a mais cedo e a mais barata.",
+      "fields": {
+        "movie": {
+          "name": "Filme",
+          "description": "Título (ou parte) ou ID."
+        },
+        "date": {
+          "name": "A partir de",
+          "description": "Primeiro dia. Padrão: hoje."
+        },
+        "days": {
+          "name": "Dias",
+          "description": "Quantos dias olhar."
+        }
+      }
+    },
+    "get_session": {
+      "name": "Detalhes da sessão",
+      "description": "Assentos livres/ocupados, mapa da sala e tipos de ingresso (inteira, meia) ao vivo.",
+      "fields": {
+        "session_id": {
+          "name": "Sessão",
+          "description": "ID da sessão (vem em get_schedule)."
+        },
+        "seat_map": {
+          "name": "Mapa de assentos",
+          "description": "Incluir o mapa cadeira por cadeira."
+        }
+      }
+    },
+    "get_summary": {
+      "name": "Resumo falado",
+      "description": "Frase pronta com a programação de hoje (de um cinema ou de todos) para Alexa ou notificação.",
+      "fields": {
+        "entity_id": {
+          "name": "Entidade",
+          "description": "Entidade de um cinema. Vazio = todos."
+        },
+        "config_entry_id": {
+          "name": "Cinema",
+          "description": "Entrada do cinema."
+        }
+      }
+    },
+    "watch": {
+      "name": "Acompanhar filme",
+      "description": "Põe o filme na lista de interesse: avisa pré-venda, estreia e sessões (opcionalmente só num formato).",
+      "fields": {
+        "movie": {
+          "name": "Filme",
+          "description": "Título (pode ser um que ainda não foi anunciado) ou ID."
+        },
+        "format": {
+          "name": "Formato",
+          "description": "Ex.: D-BOX, 3D, LEG, VIP."
+        }
+      }
+    },
+    "unwatch": {
+      "name": "Parar de acompanhar",
+      "description": "Tira o filme da lista de interesse.",
+      "fields": {
+        "movie": {
+          "name": "Filme",
+          "description": "Título ou ID."
+        }
+      }
+    }
+  }
 }

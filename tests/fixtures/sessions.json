@@ -1,0 +1,885 @@
+[
+ {
+  "date": "2026-12-01",
+  "dateFormatted": "01/12",
+  "dayOfWeek": "terça-feira",
+  "isToday": true,
+  "movies": [
+   {
+    "id": "29919",
+    "b2BId": null,
+    "type": "Filme",
+    "title": "Jogos Vorazes: Amanhecer Na Colheita",
+    "originalTitle": "The Hunger Games - Sunrise On The Reaping",
+    "movieIdUrl": "",
+    "inPreSale": false,
+    "isReexhibition": false,
+    "duration": "159",
+    "contentRating": "16 anos",
+    "distributor": "Paris Filmes",
+    "urlKey": "jogos-vorazes-amanhecer-na-colheita",
+    "siteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+    "nationalSiteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+    "siteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita#cinema=cinemark-natal",
+    "nationalSiteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita#cinema=cinemark-natal",
+    "ancineId": "",
+    "releaseYear": 2026,
+    "images": [
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
+      "type": "PosterPortrait"
+     },
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp",
+      "type": "PosterHorizontal"
+     }
+    ],
+    "trailers": [
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=nnPC8ANGlGs",
+      "embeddedUrl": "//www.youtube.com/embed/nnPC8ANGlGs"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=b4yrPntIWjQ",
+      "embeddedUrl": "//www.youtube.com/embed/b4yrPntIWjQ"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=QeKUzKn5O1I",
+      "embeddedUrl": "//www.youtube.com/embed/QeKUzKn5O1I"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=JxTJYPApzYc",
+      "embeddedUrl": "//www.youtube.com/embed/JxTJYPApzYc"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=LEha328TNz8",
+      "embeddedUrl": "//www.youtube.com/embed/LEha328TNz8"
+     }
+    ],
+    "genres": [
+     "Ação",
+     "Aventura"
+    ],
+    "ratingDescriptors": [
+     "Drogas Lícitas",
+     "Temas Sensíveis",
+     "Violência",
+     "Violência contra vulnerável"
+    ],
+    "accessibilityHubs": [],
+    "tags": [],
+    "completeTags": [],
+    "rooms": [
+     {
+      "name": "Sala 1",
+      "type": null,
+      "sessions": [
+       {
+        "id": "87774206",
+        "boxOfficeId": "43cbe80c-b7f8-466c-880c-bd0edef436de",
+        "eventBoxOfficeId": "44284",
+        "price": 38.76,
+        "room": "Sala 1",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-01T21:30:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "21:30",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-01T21:30:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "21:30",
+         "year": "2026"
+        },
+        "time": "21:30",
+        "defaultSector": "5473207",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87774206&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       }
+      ]
+     },
+     {
+      "name": "Sala 3",
+      "type": null,
+      "sessions": [
+       {
+        "id": "87773718",
+        "boxOfficeId": "adc171c3-2abe-4a9e-8658-049b0ffc0f15",
+        "eventBoxOfficeId": "44566",
+        "price": 38.76,
+        "room": "Sala 3",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-01T22:00:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "22:00",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-01T22:00:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "22:00",
+         "year": "2026"
+        },
+        "time": "22:00",
+        "defaultSector": "5472648",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87773718&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       }
+      ]
+     }
+    ],
+    "sessionTypes": null,
+    "ratingDetails": {
+     "id": 4,
+     "name": "16 anos",
+     "label": "16",
+     "displayName": "16 anos",
+     "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+     "color": "#EC1D25"
+    }
+   },
+   {
+    "id": "30651",
+    "b2BId": null,
+    "type": "Filme",
+    "title": "Entrando Numa Grande Fria",
+    "originalTitle": "Focker In-Law",
+    "movieIdUrl": "https://movieid.com/entrandonamaiorfria",
+    "inPreSale": false,
+    "isReexhibition": false,
+    "duration": "105",
+    "contentRating": "12 anos",
+    "distributor": "Paramount",
+    "urlKey": "entrando-numa-grande-fria",
+    "siteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=entrando-numa-grande-fria",
+    "nationalSiteURL": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=entrando-numa-grande-fria",
+    "siteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=entrando-numa-grande-fria#cinema=cinemark-natal",
+    "nationalSiteURLByTheater": "https://www.ingresso.com/filme/entrando-numa-grande-fria?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=entrando-numa-grande-fria#cinema=cinemark-natal",
+    "ancineId": "",
+    "releaseYear": 2026,
+    "images": [
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/af61855d-32f9-4064-94d9-f05d9f82224e.webp",
+      "type": "PosterPortrait"
+     },
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/entrando-numa-grande-fria/909d8bc4-2d66-4466-8586-784fe964bb84.webp",
+      "type": "PosterHorizontal"
+     }
+    ],
+    "trailers": [
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=hAAXyaFoWX8",
+      "embeddedUrl": "//www.youtube.com/embed/hAAXyaFoWX8"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=gYd_JVg1s3I",
+      "embeddedUrl": "//www.youtube.com/embed/gYd_JVg1s3I"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=VEml3LoeP80",
+      "embeddedUrl": "//www.youtube.com/embed/VEml3LoeP80"
+     }
+    ],
+    "genres": [
+     "Comédia"
+    ],
+    "ratingDescriptors": [
+     "Conteúdo Sexual",
+     "Linguagem Imprópria",
+     "Violência"
+    ],
+    "accessibilityHubs": [],
+    "tags": [],
+    "completeTags": [],
+    "rooms": [
+     {
+      "name": "Sala 5",
+      "type": null,
+      "sessions": [
+       {
+        "id": "87774221",
+        "boxOfficeId": "145ea632-3520-4d16-8f44-3121cc63bb1f",
+        "eventBoxOfficeId": "44488",
+        "price": 38.76,
+        "room": "Sala 5",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-01T17:10:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "17:10",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-01T17:10:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "17:10",
+         "year": "2026"
+        },
+        "time": "17:10",
+        "defaultSector": "5472486",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87774221&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=entrando-numa-grande-fria",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       },
+       {
+        "id": "87773717",
+        "boxOfficeId": "f9a0beb2-711d-4375-8142-f3eadd9a6826",
+        "eventBoxOfficeId": "44488",
+        "price": 38.76,
+        "room": "Sala 5",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-01T19:40:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "19:40",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-01T19:40:00-03:00",
+         "isToday": true,
+         "dayOfWeek": "terça-feira",
+         "dayAndMonth": "01/12",
+         "hour": "19:40",
+         "year": "2026"
+        },
+        "time": "19:40",
+        "defaultSector": "5472486",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87773717&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=entrando-numa-grande-fria",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       }
+      ]
+     }
+    ],
+    "sessionTypes": null,
+    "ratingDetails": {
+     "id": 1,
+     "name": "12 anos",
+     "label": "12",
+     "displayName": "12 anos",
+     "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+     "color": "#FBC115"
+    }
+   }
+  ]
+ },
+ {
+  "date": "2026-12-02",
+  "dateFormatted": "02/12",
+  "dayOfWeek": "quarta-feira",
+  "isToday": false,
+  "movies": [
+   {
+    "id": "29919",
+    "b2BId": null,
+    "type": "Filme",
+    "title": "Jogos Vorazes: Amanhecer Na Colheita",
+    "originalTitle": "The Hunger Games - Sunrise On The Reaping",
+    "movieIdUrl": "",
+    "inPreSale": false,
+    "isReexhibition": false,
+    "duration": "159",
+    "contentRating": "16 anos",
+    "distributor": "Paris Filmes",
+    "urlKey": "jogos-vorazes-amanhecer-na-colheita",
+    "siteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+    "nationalSiteURL": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+    "siteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita#cinema=cinemark-natal",
+    "nationalSiteURLByTheater": "https://www.ingresso.com/filme/jogos-vorazes-amanhecer-na-colheita?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita#cinema=cinemark-natal",
+    "ancineId": "",
+    "releaseYear": 2026,
+    "images": [
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/e2aa2ec6-035a-41bf-834a-389a9dd01f4b.webp",
+      "type": "PosterPortrait"
+     },
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/jogos-vorazes-amanhecer-na-colheita/6ae0b7e6-6bf1-418b-9f9c-d9f5f1679f5f.webp",
+      "type": "PosterHorizontal"
+     }
+    ],
+    "trailers": [
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=nnPC8ANGlGs",
+      "embeddedUrl": "//www.youtube.com/embed/nnPC8ANGlGs"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=b4yrPntIWjQ",
+      "embeddedUrl": "//www.youtube.com/embed/b4yrPntIWjQ"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=QeKUzKn5O1I",
+      "embeddedUrl": "//www.youtube.com/embed/QeKUzKn5O1I"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=JxTJYPApzYc",
+      "embeddedUrl": "//www.youtube.com/embed/JxTJYPApzYc"
+     },
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=LEha328TNz8",
+      "embeddedUrl": "//www.youtube.com/embed/LEha328TNz8"
+     }
+    ],
+    "genres": [
+     "Ação",
+     "Aventura"
+    ],
+    "ratingDescriptors": [
+     "Drogas Lícitas",
+     "Temas Sensíveis",
+     "Violência",
+     "Violência contra vulnerável"
+    ],
+    "accessibilityHubs": [],
+    "tags": [],
+    "completeTags": [],
+    "rooms": [
+     {
+      "name": "Sala 1",
+      "type": null,
+      "sessions": [
+       {
+        "id": "87773723",
+        "boxOfficeId": "b24dc14e-c286-4c6c-bad9-3055a0ab90fb",
+        "eventBoxOfficeId": "44284",
+        "price": 38.76,
+        "room": "Sala 1",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-02T14:30:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "14:30",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-02T14:30:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "14:30",
+         "year": "2026"
+        },
+        "time": "14:30",
+        "defaultSector": "5473207",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87773723&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       },
+       {
+        "id": "87773882",
+        "boxOfficeId": "f2066f57-f80f-453f-976e-056f5ea8ab59",
+        "eventBoxOfficeId": "44284",
+        "price": 38.76,
+        "room": "Sala 1",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-02T21:30:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "21:30",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-02T21:30:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "21:30",
+         "year": "2026"
+        },
+        "time": "21:30",
+        "defaultSector": "5473207",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87773882&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       }
+      ]
+     },
+     {
+      "name": "Sala 3",
+      "type": null,
+      "sessions": [
+       {
+        "id": "87773712",
+        "boxOfficeId": "854be61f-59a7-4749-a3ac-e2026cf1b644",
+        "eventBoxOfficeId": "44566",
+        "price": 38.76,
+        "room": "Sala 3",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-02T12:20:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "12:20",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-02T12:20:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "12:20",
+         "year": "2026"
+        },
+        "time": "12:20",
+        "defaultSector": "5472648",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87773712&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       },
+       {
+        "id": "87773765",
+        "boxOfficeId": "f90bed25-173a-47ab-839f-8bff8ece6753",
+        "eventBoxOfficeId": "44566",
+        "price": 38.76,
+        "room": "Sala 3",
+        "type": [
+         "Normal",
+         "Dublado"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Dublado",
+          "alias": "DUB",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-02T22:00:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "22:00",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-02T22:00:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "22:00",
+         "year": "2026"
+        },
+        "time": "22:00",
+        "defaultSector": "5472648",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87773765&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=jogos-vorazes-amanhecer-na-colheita",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       }
+      ]
+     }
+    ],
+    "sessionTypes": null,
+    "ratingDetails": {
+     "id": 4,
+     "name": "16 anos",
+     "label": "16",
+     "displayName": "16 anos",
+     "description": "Atos Criminosos, Conteúdo Sexual, Linguagem Imprópria, Nudez, Temas Sensíveis, Violência.",
+     "color": "#EC1D25"
+    }
+   },
+   {
+    "id": "30202",
+    "b2BId": null,
+    "type": "Filme",
+    "title": "Os Farofeiros 3",
+    "originalTitle": "Os Farofeiros 3",
+    "movieIdUrl": "",
+    "inPreSale": false,
+    "isReexhibition": false,
+    "duration": "102",
+    "contentRating": "12 anos",
+    "distributor": "Downtown Filmes",
+    "urlKey": "os-farofeiros-3",
+    "siteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=os-farofeiros-3",
+    "nationalSiteURL": "https://www.ingresso.com/filme/os-farofeiros-3?city=natal&partnership=encora&ing_source=api&ing_medium=link-filme&ing_campaign=encora&ing_content=os-farofeiros-3",
+    "siteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=os-farofeiros-3#cinema=cinemark-natal",
+    "nationalSiteURLByTheater": "https://www.ingresso.com/filme/os-farofeiros-3?city=natal&partnership=encora&ing_source=api&ing_medium=link-cinema-filme&ing_campaign=encora&ing_content=os-farofeiros-3#cinema=cinemark-natal",
+    "ancineId": "",
+    "releaseYear": 2026,
+    "images": [
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/36c1b0fa-425a-456b-803f-c43906152ffe.webp",
+      "type": "PosterPortrait"
+     },
+     {
+      "url": "https://ingresso-a.akamaihd.net/prd/img/movie/os-farofeiros-3/75a055ee-569c-4371-913d-ddb0aefa0906.webp",
+      "type": "PosterHorizontal"
+     }
+    ],
+    "trailers": [
+     {
+      "type": "YouTube",
+      "url": "https://www.youtube.com/watch?v=WmPomHPYsII",
+      "embeddedUrl": "//www.youtube.com/embed/WmPomHPYsII"
+     }
+    ],
+    "genres": [
+     "Comédia"
+    ],
+    "ratingDescriptors": [
+     "Conteúdo Sexual",
+     "Drogas Lícitas",
+     "Linguagem Imprópria",
+     "Violência"
+    ],
+    "accessibilityHubs": [],
+    "tags": [],
+    "completeTags": [],
+    "rooms": [
+     {
+      "name": "Sala 7",
+      "type": null,
+      "sessions": [
+       {
+        "id": "87774226",
+        "boxOfficeId": "1b74187e-e761-4dbd-b965-aaccdb2fbbce",
+        "eventBoxOfficeId": "44466",
+        "price": 38.76,
+        "room": "Sala 7",
+        "type": [
+         "Normal",
+         "Nacional"
+        ],
+        "types": [
+         {
+          "id": 1,
+          "name": "Normal",
+          "alias": "2D",
+          "display": false,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/sessiontype/"
+          }
+         },
+         {
+          "id": 0,
+          "name": "Nacional",
+          "alias": "NAC",
+          "display": true,
+          "typeDescriptions": {
+           "detailedImage": "https://ingresso-a.akamaihd.net/prd/img/copytype/"
+          }
+         }
+        ],
+        "date": {
+         "localDate": "2026-12-02T12:30:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "12:30",
+         "year": "2026"
+        },
+        "realDate": {
+         "localDate": "2026-12-02T12:30:00-03:00",
+         "isToday": false,
+         "dayOfWeek": "quarta-feira",
+         "dayAndMonth": "02/12",
+         "hour": "12:30",
+         "year": "2026"
+        },
+        "time": "12:30",
+        "defaultSector": "5472657",
+        "midnightMessage": null,
+        "siteURL": "https://checkout.ingresso.com/?sessionId=87774226&partnership=encora&ing_source=api&ing_medium=link-checkout&ing_campaign=encora&ing_content=os-farofeiros-3",
+        "nationalSiteURL": null,
+        "appCheckoutUrl": "",
+        "hasSeatSelection": true,
+        "driveIn": false,
+        "streaming": false,
+        "isNewCheckout": true,
+        "maxTicketsPerCar": 0,
+        "enabled": true,
+        "blockMessage": ""
+       }
+      ]
+     }
+    ],
+    "sessionTypes": null,
+    "ratingDetails": {
+     "id": 1,
+     "name": "12 anos",
+     "label": "12",
+     "displayName": "12 anos",
+     "description": "Linguagem Imprópria,Temas Sensíveis, Violência, Violência Doméstica.",
+     "color": "#FBC115"
+    }
+   }
+  ]
+ }
+]
